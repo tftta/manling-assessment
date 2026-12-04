@@ -12,11 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F4FAFB; --surface:#FFFFFF; --sunken:#E6F4F6; --ink:#1D3540; --muted:#4F6670; --line:#D7EAEE;
-  --accent:#128C9E; --accent-ink:#FFFFFF; --accent-soft:#D4EDF1; --target:#F2AE3D; --prev:#7F97A6; --gold:#F5B33F; --gold-soft:#FFF4DA;
-  --risk:#E0676B; --warn:#E9962E; --mid:#A9BEC4; --good:#2AA198; --great:#128C9E;
-  --risk-soft:#FCEAEA; --warn-soft:#FFF2DE; --good-soft:#DDF1F0;
-  --shadow:0 1px 2px rgba(20,90,110,.05),0 8px 24px rgba(20,90,110,.07);
+  --bg:#F4F8F8; --surface:#FFFFFF; --sunken:#EDF3F3; --ink:#24343A; --muted:#5B6B72; --muted-2:#718087; --line:#E5ECEC; --line-2:#D3DFDF;
+  --accent:#075B62; --accent-ink:#FFFFFF; --accent-soft:#E2EFEF; --accent-2:#2D9B91; --target:#F2A541; --prev:#8A9BA1; --gold:#2D9B91; --gold-soft:#E6F3F1;
+  --risk:#E66B70; --warn:#F2A541; --mid:#A7B4B8; --good:#329B78; --great:#075B62;
+  --risk-soft:#FCEBEC; --warn-soft:#FEF3E2; --good-soft:#E4F3EC;
+  --risk-ink:var(--risk-ink); --warn-ink:#8F540B; --good-ink:#22704F;
+  --shadow:0 1px 2px rgba(7,91,98,.04),0 6px 18px rgba(7,91,98,.06);
+  --r-card:14px; --r-ctl:10px; --h-ctl:42px;
   --sans:"Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
   --serif:var(--sans);
   --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
@@ -24,19 +26,21 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1A1D; --surface:#172528; --sunken:#0B1416; --ink:#E6F1F3; --muted:#AFC3C8; --line:#28393D;
-    --accent:#5FD0DF; --accent-ink:#08181B; --target:#FFC860; --prev:#8DB6F5; --gold:#FFC860; --gold-soft:#33281A;
-    --risk:#F07A8C; --warn:#F2B25A; --mid:#6E615E; --good:#5FD3A3; --great:#5FD3A3;
+    --bg:#0F1A1C; --surface:#172427; --sunken:#0B1416; --ink:#E6F1F2; --muted:#AFC2C6; --muted-2:#93A7AC; --line:#28393C; --line-2:#33474A;
+    --accent:#5FC4BA; --accent-ink:#06201F; --accent-soft:#163236; --accent-2:#5FC4BA; --target:#F5B866; --prev:#8DB6C5; --gold:#5FC4BA; --gold-soft:#16302E;
+    --risk:#F08288; --warn:#F5B866; --mid:#6E7F83; --good:#62C79E; --great:#5FC4BA;
     --risk-soft:#3E2229; --warn-soft:#3D2F1E; --good-soft:#1D3228;
+    --risk-ink:#F5A3A7; --warn-ink:#F5C98A; --good-ink:#8FD9B8;
     --shadow:none;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0F1A1D; --surface:#172528; --sunken:#0B1416; --ink:#E6F1F3; --muted:#AFC3C8; --line:#28393D;
-  --accent:#5FD0DF; --accent-ink:#08181B; --target:#FFC860; --prev:#8DB6F5; --gold:#FFC860; --gold-soft:#33281A;
-  --risk:#F07A8C; --warn:#F2B25A; --mid:#6E615E; --good:#5FD3A3; --great:#5FD3A3;
+  --bg:#0F1A1C; --surface:#172427; --sunken:#0B1416; --ink:#E6F1F2; --muted:#AFC2C6; --muted-2:#93A7AC; --line:#28393C; --line-2:#33474A;
+  --accent:#5FC4BA; --accent-ink:#06201F; --accent-soft:#163236; --accent-2:#5FC4BA; --target:#F5B866; --prev:#8DB6C5; --gold:#5FC4BA; --gold-soft:#16302E;
+  --risk:#F08288; --warn:#F5B866; --mid:#6E7F83; --good:#62C79E; --great:#5FC4BA;
   --risk-soft:#3E2229; --warn-soft:#3D2F1E; --good-soft:#1D3228;
+  --risk-ink:#F5A3A7; --warn-ink:#F5C98A; --good-ink:#8FD9B8;
   --shadow:none;
   color-scheme:dark;
 }
@@ -48,7 +52,7 @@ button,input,select{font:inherit;color:inherit;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
 .shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;}
-.side{--gold-nav:#FFD56E;--nav-bg:linear-gradient(180deg,#169FB2 0%,#0F8295 100%);--nav-ink:#FFFFFF;--nav-muted:#D6F2F6;position:sticky;top:0;height:100vh;background:var(--nav-bg);color:var(--nav-ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;gap:4px;z-index:20;}
+.side{--gold-nav:#9FE0D6;--nav-bg:#075B62;--nav-ink:#FFFFFF;--nav-muted:#C9E3E3;position:sticky;top:0;height:100vh;background:var(--nav-bg);color:var(--nav-ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 14px;gap:4px;z-index:20;}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .side{--nav-bg:#0C1B1E;}}
 :root[data-theme="dark"] .side{--nav-bg:#0C1B1E;}
 .brand{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:10px;}
@@ -64,8 +68,8 @@ button,input,select{font:inherit;color:inherit;}
 .nav.on svg{opacity:1;color:var(--gold-nav);}
 .nav:focus-visible,.navfile:focus-visible{outline:2px solid var(--gold-nav);outline-offset:1px;}
 .navfile{margin-top:auto;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--nav-muted);border-radius:10px;padding:8px 10px;font-size:.78rem;text-align:left;cursor:pointer;line-height:1.5;}
-.navfile i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#E2B25A;vertical-align:1px;}
-.navfile.ok i{background:#7DBF9F;}
+.navfile i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--warn);vertical-align:1px;}
+.navfile.ok i{background:#7FD6B0;}
 .navfile b{color:var(--nav-ink);font-weight:500;}
 .main{min-width:0;}
 .page{max-width:1240px;margin:0 auto;padding:26px 24px 60px;}
@@ -407,9 +411,9 @@ tr.off td{opacity:.38;}
 .pickbar button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 10px;font-size:.82rem;cursor:pointer;}
 @media print{
   :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
-    --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#EEF2F1; --ink:#1B2B33; --muted:#5D6D73; --line:#D3DCD9;
-    --accent:#128C9E; --target:#F2AE3D; --prev:#7F97A6; --risk:#E0676B; --warn:#E9962E; --mid:#A9BEC4; --good:#2AA198; --great:#128C9E;
-    --risk-soft:#F6E3E6; --warn-soft:#F7EDD9; --good-soft:#E1EFE8; color-scheme:light;}
+    --bg:#FFFFFF; --surface:#FFFFFF; --sunken:#EDF3F3; --ink:#1E2D33; --muted:#52626A; --muted-2:#5B6B72; --line:#D3DFDF; --line-2:#C5D3D3;
+    --accent:#075B62; --accent-soft:#E2EFEF; --accent-2:#2D9B91; --target:#E8962A; --prev:#7F9298; --risk:#D9585E; --warn:#E8962A; --mid:#9DACB0; --good:#2E8F6F; --great:#075B62;
+    --risk-soft:#FBE4E5; --warn-soft:#FDEFD9; --good-soft:#E0F0E8; --risk-ink:#A8363C; --warn-ink:#7E4A09; --good-ink:#1E6447; color-scheme:light;}
   :root{padding:0;}
   body{background:#fff;}
   .panel,.rtools,.noexport,.side,.page:not(#pg-test){display:none !important;}
@@ -530,7 +534,7 @@ section.block>h2{display:flex;align-items:center;gap:10px;}
   .head .who{font-size:1.6rem;}
 }
 @media print{
-  .rbrand{border-bottom-color:#F5B33F;}
+  .rbrand{border-bottom-color:var(--line-2);}
 }
 
 /* ===== 字體與排版（Noto Sans TC 統一） ===== */
@@ -633,44 +637,52 @@ legend{font-size:15px;font-weight:600;}
 .track{gap:3px;}
 .track i,.track i.risk,.track i.warn,.track i.mid,.track i.good,.track i.great{opacity:1;}
 .track i.dim{background:var(--accent-soft) !important;opacity:.75 !important;}
-.track i.mid:not(.dim){background:#8FB3BC;}
+.track i.mid:not(.dim){background:var(--mid);}
 .ccard,:is(#report,.rpb) .ccard{border-top:3px solid var(--accent-soft);}
 .ccard.good,:is(#report,.rpb) .ccard.good{border-top-color:var(--good);}
 .ccard.warn,:is(#report,.rpb) .ccard.warn{border-top-color:var(--warn);}
 .ccard.risk,:is(#report,.rpb) .ccard.risk{border-top-color:var(--risk);}
 .sbox{border-top-width:3px;border-top-color:var(--accent-soft);}
 .sbox.good{border-top-color:var(--great);} .sbox.warn{border-top-color:var(--warn);} .sbox.gold{border-top-color:var(--gold);}
-.chip.mid{background:var(--accent-soft);color:#2F5D67;}
-.chip.good,.chip.great{background:var(--good-soft);color:#0E6F6A;}
-.chip.warn{background:var(--warn-soft);color:#A3600F;}
-.chip.risk{background:var(--risk-soft);color:#B23F45;}
-.jd.good,.delta.good{color:#11867F;} .jd.risk,.delta.risk{color:#C84C52;} .jd.warn{color:#B86E12;}
+.chip.mid{background:var(--accent-soft);color:var(--accent);}
+.chip.good,.chip.great{background:var(--good-soft);color:var(--good-ink);}
+.chip.warn{background:var(--warn-soft);color:var(--warn-ink);}
+.chip.risk{background:var(--risk-soft);color:var(--risk-ink);}
+.jd.good,.delta.good{color:var(--good-ink);} .jd.risk,.delta.risk{color:var(--risk-ink);} .jd.warn{color:var(--warn-ink);}
 .citem.warn,.issue.warn{border-left-color:var(--warn);} .citem.risk,.issue.risk{border-left-color:var(--risk);}
 .overall{background:var(--gold-soft);border-left-color:var(--gold);}
 .ttabs{background:var(--accent-soft);}
 .ttabs button.has::after{color:var(--great);}
 
-/* ===== 可收起側欄 ===== */
-.shell{transition:grid-template-columns .22s ease;}
-.side{overflow:hidden;}
-.navtoggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:auto;border:0;background:transparent;color:var(--nav-muted);padding:9px 12px;border-radius:10px;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap;}
+/* ===== 可收起側欄（Collapsible Sidebar）：寬度平滑縮窄到只剩圖示，文字往左淡出，主內容同步變寬 ===== */
+.navtoggle{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 6px;border:0;background:transparent;color:var(--nav-muted);padding:9px 12px;border-radius:999px;font-size:14px;cursor:pointer;text-align:left;white-space:nowrap;}
 .navtoggle svg{width:20px;height:20px;flex:0 0 auto;}
 .navtoggle:hover{background:rgba(255,255,255,.1);color:var(--nav-ink);}
 .navtoggle:focus-visible{outline:2px solid var(--gold-nav);outline-offset:1px;}
-.navfile{margin-top:6px;}
-.nav span,.brand>div,.navtoggle span{white-space:nowrap;transition:opacity .15s;}
-@media (min-width:861px){
-.shell.collapsed{grid-template-columns:72px minmax(0,1fr);}
-.shell.collapsed .side{padding-left:10px;padding-right:10px;}
-.shell.collapsed .brand{justify-content:center;padding-left:0;padding-right:0;}
-.shell.collapsed .brand>div,.shell.collapsed .nav span,.shell.collapsed .navtoggle span{opacity:0;width:0;overflow:hidden;position:absolute;pointer-events:none;}
-.shell.collapsed .nav,.shell.collapsed .navtoggle{justify-content:center;padding:11px 0;gap:0;}
+.navfile{margin-top:auto;}
+@media (max-width:860px){.navtoggle{display:none;}}
+@media screen and (min-width:861px){
+.shell{display:flex;}
+.side{flex:0 0 auto;width:224px;overflow:hidden;transition:width .45s cubic-bezier(.6,0,.2,1);}
+.main{flex:1 1 auto;min-width:0;}
+.shell.collapsed .side{width:72px;}
+/* 圖示位置在展開／收合時都不動：側欄內寬 52px，圖示 20px 置中 */
+.side .brand{padding-left:7px;padding-right:7px;}
+.side .nav,.side .navtoggle{padding-left:16px;padding-right:16px;overflow:hidden;}
+.brand>div{flex:0 0 150px;}
+.nav span,.navtoggle span{flex:0 0 auto;}
+.nav span,.brand>div,.navtoggle span{white-space:nowrap;overflow:hidden;opacity:1;transform:none;
+  transition:opacity .3s ease .12s,transform .45s cubic-bezier(.6,0,.2,1);}
+.shell.collapsed .nav span,.shell.collapsed .brand>div,.shell.collapsed .navtoggle span{opacity:0;transform:translateX(-14px);pointer-events:none;
+  transition:opacity .2s ease,transform .45s cubic-bezier(.6,0,.2,1);}
+.navtoggle svg{transition:transform .45s cubic-bezier(.6,0,.2,1);}
 .shell.collapsed .navtoggle svg{transform:scaleX(-1);}
+.navfile{white-space:nowrap;overflow:hidden;}
 .shell.collapsed .navfile{font-size:0;padding:10px 0;text-align:center;line-height:0;}
 .shell.collapsed .navfile i{margin:0;width:10px;height:10px;}
-.shell.collapsed .navfile br{display:none;}
-.shell.collapsed .navfile b{display:none;}
+.shell.collapsed .navfile br,.shell.collapsed .navfile b{display:none;}
 }
+@media (prefers-reduced-motion:reduce){.side,.nav span,.brand>div,.navtoggle span,.navtoggle svg{transition:none !important;}}
 /* 版面留白 */
 .app{gap:32px;padding:26px 28px 64px;max-width:1320px;}
 .page{padding:30px 32px 64px;}
@@ -680,7 +692,7 @@ legend{font-size:15px;font-weight:600;}
   .app{padding:18px 14px 48px;}
   .mhead,.subview{padding-left:14px;padding-right:14px;}
 }
-.athtag{display:inline-block;font-size:12px;font-weight:600;color:#A3600F;background:var(--gold-soft);border-radius:99px;padding:0 8px;margin-right:6px;}
+.athtag{display:inline-block;font-size:12px;font-weight:600;color:var(--warn-ink);background:var(--gold-soft);border-radius:99px;padding:0 8px;margin-right:6px;}
 .ontbl th[colspan]{text-align:center !important;} .ontbl td.nod{color:var(--muted);} .ontbl td.ok{font-weight:600;color:var(--ink);} .ontbl small{font-size:11.5px;color:var(--warn);}
 .estbox{background:var(--gold-soft);border-radius:12px;padding:12px 14px;margin:6px 0 12px;display:grid;gap:6px;font-size:14.5px;}
 .estbox label{display:flex;gap:8px;align-items:center;cursor:pointer;}
@@ -694,9 +706,9 @@ legend{font-size:15px;font-weight:600;}
 .molv{display:flex;flex:1;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
 .molv button{flex:1;border:0;background:var(--bg);padding:7px 0;font-size:13.5px;cursor:pointer;color:var(--muted);}
 .molv button+button{border-left:1px solid var(--line);}
-.molv button.on.lv0{background:var(--good-soft);color:#0E6F6A;font-weight:600;}
-.molv button.on.lv1{background:var(--warn-soft);color:#A3600F;font-weight:600;}
-.molv button.on.lv2{background:var(--risk-soft);color:#B23F45;font-weight:600;}
+.molv button.on.lv0{background:var(--good-soft);color:var(--good-ink);font-weight:600;}
+.molv button.on.lv1{background:var(--warn-soft);color:var(--warn-ink);font-weight:600;}
+.molv button.on.lv2{background:var(--risk-soft);color:var(--risk-ink);font-weight:600;}
 .moext{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);}
 .moext summary{cursor:pointer;font-weight:600;font-size:14.5px;}
 .moextra{margin-top:10px;} .moextra summary{cursor:pointer;font-size:13.5px;color:var(--muted);}
@@ -706,20 +718,29 @@ legend{font-size:15px;font-weight:600;}
 .mrisk span:first-child{font-size:13px;color:var(--muted);}
 .mrisk b{font-size:34px;line-height:1.1;}
 .mtbl td,.mtbl th{padding:7px 10px;}
-.morow.auto,.inwrap.auto{background:#FFF6D9;border-color:#F2C25B;}
+.morow.auto,.inwrap.auto{background:var(--warn-soft);border-color:var(--warn);}
 .combo td{vertical-align:middle;font-size:14px;}
 .combo td .chip{margin-left:4px;}
 .combo th{text-align:left;}
 .combo .nod{color:var(--muted);}
 .inbox{display:grid;gap:8px;margin-top:10px;}
 .ibrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);}
+.rlogin{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;}
+.rbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;width:min(380px,100%);display:grid;gap:12px;box-shadow:var(--shadow);}
+.rbox h1{font-size:20px;margin:0;line-height:1.35;} .rbox p{margin:0;color:var(--muted);font-size:14px;}
+.rlogo{color:var(--accent);font-weight:700;letter-spacing:.12em;}
+.rbox input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;background:var(--bg);}
+.rmsg{color:var(--risk) !important;min-height:1em;}
+.rstaff{display:grid;gap:6px;margin-top:10px;}
+.rstaff .row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
+.rstaff code{font-weight:700;letter-spacing:.08em;background:var(--accent-soft);padding:1px 8px;border-radius:6px;font-family:inherit;}
 
 /* ===== 翻頁報告（A4 分頁） ===== */
 .rpage{
-  --bg:#F4FAFB; --surface:#FFFFFF; --sunken:#E6F4F6; --ink:#1D3540; --muted:#4F6670; --line:#D7EAEE;
-  --accent:#128C9E; --accent-ink:#FFFFFF; --accent-soft:#D4EDF1; --target:#F2AE3D; --prev:#7F97A6; --gold:#F5B33F; --gold-soft:#FFF4DA;
-  --risk:#E0676B; --warn:#E9962E; --mid:#A9BEC4; --good:#2AA198; --great:#128C9E;
-  --risk-soft:#FCEAEA; --warn-soft:#FFF2DE; --good-soft:#DDF1F0; color-scheme:light;
+  --bg:#F4F8F8; --surface:#FFFFFF; --sunken:#EDF3F3; --ink:#24343A; --muted:#52626A; --muted-2:#5B6B72; --line:#DDE6E6; --line-2:#CBD8D8;
+  --accent:#075B62; --accent-ink:#FFFFFF; --accent-soft:#E2EFEF; --accent-2:#2D9B91; --target:#F2A541; --prev:#8A9BA1; --gold:#2D9B91; --gold-soft:#E6F3F1;
+  --risk:#E66B70; --warn:#F2A541; --mid:#A7B4B8; --good:#329B78; --great:#075B62;
+  --risk-soft:#FCEBEC; --warn-soft:#FEF3E2; --good-soft:#E4F3EC; --risk-ink:var(--risk-ink); --warn-ink:#8F540B; --good-ink:#22704F; color-scheme:light;
   width:794px;height:1123px;box-sizing:border-box;background:#fff;color:var(--ink);
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:30px 44px 26px;overflow:hidden;
   font-family:var(--sans);font-size:15.5px;line-height:1.6;text-align:left;}
@@ -731,7 +752,7 @@ legend{font-size:15px;font-weight:600;}
 .rpb>:first-child,.rpz>:first-child,.rpb [data-shell]>:first-child{margin-top:0 !important;}
 .rpz{transform-origin:0 0;display:flow-root;}
 .rpb [data-shell].cont{margin-top:0 !important;}
-.rpage.cover{padding:0;display:block;background:#F4FAFB;}
+.rpage.cover{padding:0;display:block;background:#F4F8F8;}
 .rpb .summary{grid-template-columns:repeat(3,minmax(0,1fr));}
 .rpb .phase{grid-template-columns:56px 1fr;gap:14px;}
 .rpb .mcmp{grid-template-columns:1fr 1fr;}
@@ -766,7 +787,7 @@ legend{font-size:15px;font-weight:600;}
 .fb-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;}
 .fb-dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;cursor:pointer;color:var(--muted);padding:0;}
 .fb-dots button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;}
-.fbook.max{position:fixed;inset:0;z-index:1000;margin:0;background:#13242A;display:flex;flex-direction:column;padding:16px 16px calc(12px + env(safe-area-inset-bottom,0px));}
+.fbook.max{position:fixed;inset:0;z-index:1000;margin:0;background:#13282B;display:flex;flex-direction:column;padding:16px 16px calc(12px + env(safe-area-inset-bottom,0px));}
 .fbook.max .fb-stage{flex:1;min-height:0;align-items:center;}
 .fbook.max .fb-num{color:#DDEBEE;}
 .fbook.max .fb-arrow.prev{left:8px;} .fbook.max .fb-arrow.next{right:8px;}
@@ -791,7 +812,7 @@ body.fb-lock{overflow:hidden;}
 .csnum{font-size:2.3rem;font-weight:700;line-height:1.05;color:var(--accent);font-variant-numeric:tabular-nums;}
 .csnum small{font-size:.8rem;color:var(--muted);font-weight:500;margin-left:2px;}
 .csnum.warn{color:var(--warn);} .csnum.risk{color:var(--risk);}
-.csdelta{font-size:.74rem;font-weight:600;color:var(--muted);} .csdelta.up{color:#11867F;} .csdelta.down{color:#C84C52;}
+.csdelta{font-size:.74rem;font-weight:600;color:var(--muted);} .csdelta.up{color:var(--good-ink);} .csdelta.down{color:var(--risk-ink);}
 .csstage{margin-top:4px;font-size:.78rem;background:var(--gold-soft);border-radius:6px;padding:1px 8px;}
 .cspart{font-size:.66rem;color:var(--muted);margin-top:1px;}
 .cscut{font-size:.64rem;color:var(--muted);margin-top:2px;white-space:nowrap;}
@@ -928,8 +949,8 @@ fieldset.coll>.ctog{top:-15px;}
 .csd-items{font-size:.84rem;line-height:1.55;}
 .csd-items small{color:var(--muted);font-size:.74rem;}
 .csd-v{display:inline-block;min-width:34px;padding:1px 6px;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--sunken);}
-.csd-v.great,.csd-v.good{background:var(--good-soft);color:#11746D;} .csd-v.mid{background:var(--sunken);}
-.csd-v.warn{background:var(--warn-soft);color:#B4651A;} .csd-v.risk{background:var(--risk-soft);color:#B8444A;}
+.csd-v.great,.csd-v.good{background:var(--good-soft);color:var(--good-ink);} .csd-v.mid{background:var(--sunken);}
+.csd-v.warn{background:var(--warn-soft);color:var(--warn-ink);} .csd-v.risk{background:var(--risk-soft);color:var(--risk-ink);}
 .csdt tr.off td{color:var(--muted);}
 .csd-f{margin:8px 0 0;font-size:.88rem;line-height:1.6;}
 .csd-f b{font-size:1.05rem;}
@@ -942,7 +963,7 @@ fieldset.coll>.ctog{top:-15px;}
 .sn-bar{position:relative;height:12px;margin:28px 4px 4px;border-radius:99px;}
 .sn-seg{position:absolute;top:0;height:100%;opacity:.55;}
 .sn-seg:first-child{border-radius:99px 0 0 99px;} .sn-seg:last-child{border-radius:0 99px 99px 0;}
-.sn-seg.risk{background:var(--risk);} .sn-seg.warn{background:var(--warn);} .sn-seg.mid{background:#B9CDD3;} .sn-seg.good{background:var(--good);} .sn-seg.great{background:var(--great);}
+.sn-seg.risk{background:var(--risk);} .sn-seg.warn{background:var(--warn);} .sn-seg.mid{background:var(--mid);} .sn-seg.good{background:var(--good);} .sn-seg.great{background:var(--great);}
 .sn-seg em{position:absolute;top:14px;left:0;right:0;text-align:center;font-style:normal;font-size:.62rem;color:var(--muted);white-space:nowrap;}
 .sn-me{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2;}
 .sn-me.warn{border-color:var(--warn);} .sn-me.risk{border-color:var(--risk);}
@@ -959,17 +980,318 @@ fieldset.coll>.ctog{top:-15px;}
 .sn-seg em{font-weight:600;color:var(--ink);}
 .snorm .sn-axis{margin-top:22px !important;}
 .sn-stage{display:inline-block;margin-left:4px;padding:0 9px;border-radius:99px;font-weight:700;font-size:.92rem;}
-.sn-stage.risk{background:var(--risk-soft);color:#B8444A;} .sn-stage.warn{background:var(--warn-soft);color:#B4651A;}
-.sn-stage.mid{background:var(--sunken);color:var(--ink);} .sn-stage.good{background:var(--good-soft);color:#11746D;} .sn-stage.great{background:var(--accent-soft);color:#0E6F7D;}
-.rlogin{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;}
-.rbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 24px;width:min(380px,100%);display:grid;gap:12px;box-shadow:var(--shadow);}
-.rbox h1{font-size:20px;margin:0;line-height:1.35;} .rbox p{margin:0;color:var(--muted);font-size:14px;}
-.rlogo{color:var(--accent);font-weight:700;letter-spacing:.12em;}
-.rbox input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;background:var(--bg);}
-.rmsg{color:var(--risk) !important;min-height:1em;}
-.rstaff{display:grid;gap:6px;margin-top:10px;}
-.rstaff .row{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
-.rstaff code{font-weight:700;letter-spacing:.08em;background:var(--accent-soft);padding:1px 8px;border-radius:6px;font-family:inherit;}
+.sn-stage.risk{background:var(--risk-soft);color:var(--risk-ink);} .sn-stage.warn{background:var(--warn-soft);color:var(--warn-ink);}
+.sn-stage.mid{background:var(--sunken);color:var(--ink);} .sn-stage.good{background:var(--good-soft);color:var(--good-ink);} .sn-stage.great{background:var(--accent-soft);color:var(--accent);}
+.appx .mimgs img.land{grid-column:1/-1;max-height:none !important;width:100%;}
+.rpage .rpb .appx .mimgs img.land{max-height:470px !important;object-fit:contain;}
+/* ===== 選單滑塊跟隨（Sliding Nav Highlight） ===== */
+.slnav{position:relative;isolation:isolate;}
+.sl-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:999px;opacity:0;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1.1),width .4s cubic-bezier(.2,.9,.3,1.1),height .4s cubic-bezier(.2,.9,.3,1.1),opacity .2s;}
+.slnav.sl-ready .sl-pill{opacity:1;}
+.slnav.sl-init .sl-pill{transition:none;}
+.slnav>button{position:relative;z-index:1;transition:color .25s ease;}
+.slnav.sl-ready>button,.slnav.sl-ready>button.on,.slnav.sl-ready>button:hover{background:transparent !important;box-shadow:none !important;border-bottom-color:transparent !important;}
+/* 左側主選單：白色膠囊、主題色文字 */
+.side .navlist.slnav .sl-pill{background:#fff;box-shadow:0 2px 10px rgba(0,40,50,.22);border-radius:999px;}
+.side .navlist.slnav>.nav{border-radius:999px;}
+.side .navlist.slnav>.nav.sl-at{color:var(--accent);}
+.side .navlist.slnav>.nav.sl-at svg{color:var(--accent) !important;opacity:1;}
+/* 其他分頁與切換鈕：主題色膠囊、白字 */
+.seg.slnav,.ttabs.slnav,.ptabs.slnav{border-radius:999px;}
+.seg.slnav{padding:3px;gap:2px;background:var(--sunken);overflow:visible;}
+.seg.slnav>button{border-radius:999px;background:transparent;}
+.ptabs.slnav{border-bottom:0;padding:4px;background:var(--sunken);gap:2px;}
+.ptabs.slnav>button{border-radius:999px;border-bottom:0;margin-bottom:0;padding:8px 16px;}
+.ttabs.slnav{border-radius:16px;}
+.ttabs.slnav>button{border-radius:999px;}
+.seg.slnav .sl-pill,.ttabs.slnav .sl-pill,.ptabs.slnav .sl-pill{background:var(--accent);box-shadow:0 2px 8px rgba(7,91,98,.22);}
+.seg.slnav>button.sl-at,.ttabs.slnav>button.sl-at,.ptabs.slnav>button.sl-at{color:var(--accent-ink) !important;}
+.ttabs.slnav>button.sl-at.has::after{background:var(--accent-ink);}
+@media (prefers-reduced-motion:reduce){.sl-pill{transition:none !important;}}
+@media screen and (min-width:861px){
+.shell.collapsed .side .navlist.slnav .sl-pill{background:rgba(255,255,255,.16);box-shadow:none;}
+.shell.collapsed .side .navlist.slnav>.nav.sl-at{color:var(--nav-ink);}
+.shell.collapsed .side .navlist.slnav>.nav.sl-at svg{color:var(--gold-nav) !important;}
+}
+/* =====================================================================
+   UI／UX 改版（2026-12）：全站設計規範
+   色彩：深藍綠 #075B62／湖水綠 #2D9B91／淡霧白 #F4F8F8／柔和橘 #F2A541／珊瑚紅 #E66B70／森林綠 #329B78
+   ===================================================================== */
+body{background:var(--bg);color:var(--ink);}
+/* ---- 版面 ---- */
+.page{max-width:1360px;padding:28px 32px 64px;}
+.ptitle{font-size:26px;font-weight:700;letter-spacing:.02em;margin:0 0 20px;color:var(--ink);}
+.ptitle::after{display:none;}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin:0 0 20px;}
+.phead .ptitle{margin:0;}
+.pact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.pdate{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--surface);font-size:14px;color:var(--ink);}
+.pdate svg{width:16px;height:16px;color:var(--muted);}
+/* ---- 卡片 ---- */
+.card,.panel,.stat,.gcard,.tcard,.metric,.overview,.ccard,.citem,.sbox,.kpi,.dcard{border-radius:var(--r-card);}
+.card,.panel,.stat,.gcard,.kpi,.dcard{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);}
+.card{padding:20px 22px;margin-bottom:20px;}
+.ch{font-size:17px;font-weight:700;margin:0 0 14px;color:var(--ink);}
+/* ---- 按鈕：主要／次要／危險 ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r-ctl);
+  background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s;}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--surface);filter:none;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+.btn.primary:hover:not(:disabled){background:#064C52;border-color:#064C52;color:#fff;}
+.btn.danger{color:var(--risk-ink);border-color:color-mix(in srgb,var(--risk) 45%,var(--line-2));}
+.btn.danger:hover:not(:disabled){background:var(--risk-soft);border-color:var(--risk);color:var(--risk-ink);}
+.btn.sm{min-height:32px;padding:0 12px;font-size:13px;border-radius:8px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+/* ---- 表單 ---- */
+.field{gap:6px;}
+.field label{font-size:13.5px;font-weight:500;color:var(--ink);}
+.inwrap{min-height:var(--h-ctl);border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--surface);}
+.inwrap input,.inwrap select{padding:9px 12px;font-size:15px;}
+.inwrap:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-2) 22%,transparent);}
+.inwrap .u{padding:0 12px 0 4px;font-size:13px;color:var(--muted);}
+.inwrap.bad{border-color:var(--warn);background:var(--warn-soft);}
+.fhint,.fwarn{color:var(--warn-ink);font-size:13px;}
+.req{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:1px 8px;margin-left:6px;}
+.hint{color:var(--muted);font-size:13.5px;}
+fieldset{border-top-color:var(--line);}
+legend{font-size:16px;font-weight:700;color:var(--ink);}
+.msg.err{color:var(--risk-ink);} .msg.ok{color:var(--good-ink);}
+/* ---- 表格 ---- */
+.mtable{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;}
+.mtable th{background:color-mix(in srgb,var(--sunken) 55%,var(--surface));color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;}
+.mtable td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.mtable tr:last-child td{border-bottom:0;}
+.mtable tr[data-member]:hover td{background:var(--sunken);}
+.mtable .nm2{color:var(--ink);font-size:15.5px;font-weight:700;}
+.mtable .nm2:hover{color:var(--accent);}
+.mtable tr.due-row td:first-child{box-shadow:inset 3px 0 0 var(--warn);}
+.mtable .num{font-variant-numeric:tabular-nums;}
+th,td{border-bottom-color:var(--line);}
+/* ---- 狀態標籤（文字＋顏色，不只靠顏色） ---- */
+.due,.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;line-height:1.4;}
+.due{background:var(--warn-soft);color:var(--warn-ink);}
+.due::before,.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.due.ok{background:var(--good-soft);color:var(--good-ink);}
+.due.never{background:var(--sunken);color:var(--muted);}
+.tag.great{background:var(--accent-soft);color:var(--accent);} .tag.good{background:var(--good-soft);color:var(--good-ink);}
+.tag.mid{background:var(--sunken);color:#3F5057;} .tag.warn{background:var(--warn-soft);color:var(--warn-ink);} .tag.risk{background:var(--risk-soft);color:var(--risk-ink);}
+.chip.mid{background:var(--sunken);color:#3F5057;}
+.chip.good,.chip.great{background:var(--good-soft);color:var(--good-ink);}
+.chip.warn{background:var(--warn-soft);color:var(--warn-ink);}
+.chip.risk{background:var(--risk-soft);color:var(--risk-ink);}
+.gtag{background:var(--accent-soft);color:var(--accent);}
+.athtag{background:var(--warn-soft);color:var(--warn-ink);}
+/* ---- 分頁／切換鈕 ---- */
+.seg.slnav,.ptabs.slnav{background:var(--sunken);}
+.ttabs,.ttabs.slnav{background:var(--sunken);}
+.seg>button,.ptabs>button,.ttabs>button{color:var(--ink);}
+.ttabs button.has::after{color:var(--good);}
+/* ---- 側欄 ---- */
+.side{background:var(--nav-bg);}
+.brand{padding:10px 10px 18px;}
+.brand .logo:not(:has(img)){display:none;}
+.brand b{font-size:19px;font-weight:700;letter-spacing:.14em;}
+.brand small{font-size:12px;letter-spacing:.06em;color:var(--nav-muted);}
+.navfile{border-color:rgba(255,255,255,.18);}
+/* ---- 首頁儀表板 ---- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px;}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.kpi{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;}
+.kpi .ki{flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);}
+.kpi .ki svg{width:20px;height:20px;}
+.kpi.warn .ki{background:var(--warn-soft);color:var(--warn-ink);}
+.kpi .kl{font-size:13.5px;color:var(--muted);font-weight:500;}
+.kpi .kv{font-size:32px;font-weight:700;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;}
+.kpi .kv small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px;}
+.kpi.warn .kv{color:var(--warn-ink);}
+.kpi .ks{font-size:12.5px;color:var(--muted);}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;}
+.dcard{padding:20px 22px;min-width:0;}
+.dcard.c7{grid-column:span 7;} .dcard.c5{grid-column:span 5;} .dcard.c12{grid-column:1/-1;}
+@media (max-width:1100px){.dcard.c7,.dcard.c5{grid-column:1/-1;}}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.dhead h2{margin:0;font-size:17px;font-weight:700;}
+.dhead span{font-size:12.5px;color:var(--muted);}
+.dhead .lnk{font-size:13.5px;}
+.donut{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:center;}
+@media (max-width:560px){.donut{grid-template-columns:1fr;justify-items:center;}}
+.donut svg{width:180px;height:180px;display:block;}
+.dleg{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;}
+.dleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px;}
+.dleg i{width:12px;height:12px;border-radius:3px;}
+.dleg small{color:var(--muted);font-size:12.5px;}
+.dleg b{font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right;}
+.dleg .pc{color:var(--muted);font-size:13px;min-width:3.2em;text-align:right;}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:170px;padding:0 4px;border-bottom:1px solid var(--line);}
+.bars .bc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;}
+.bars .bc b{font-size:15px;font-variant-numeric:tabular-nums;}
+.bars .bc i{display:block;width:min(56px,70%);border-radius:6px 6px 0 0;min-height:3px;}
+.blbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:8px 4px 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.4;}
+.blbl b{display:block;color:var(--ink);font-size:13px;}
+.dtbl{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;}
+.dtbl th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:none;}
+.dtbl td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+.dtbl tr:last-child td{border-bottom:0;}
+.dtbl .nmb{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;}
+.dtbl .nmb:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.dtbl .itm{color:var(--muted);font-size:13px;}
+.scv{display:inline-flex;align-items:center;gap:8px;}
+.scv b{font-size:16px;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right;}
+.usage{display:grid;gap:12px;}
+.urow{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:14px;}
+.urow .ut{height:8px;border-radius:99px;background:var(--sunken);overflow:hidden;}
+.urow .ut i{display:block;height:100%;border-radius:99px;background:var(--accent-2);}
+.urow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;}
+.urow b small{font-weight:400;color:var(--muted);font-size:12px;margin-left:2px;}
+.dnote{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.5;}
+.dempty{color:var(--muted);font-size:14px;padding:18px 0;}
+.qa{display:flex;flex-wrap:wrap;gap:10px;}
+/* ---- 會員管理 ---- */
+.orgwrap{grid-template-columns:230px minmax(0,1fr);gap:20px;}
+.glist{padding:10px;}
+.glist button{min-height:42px;border-radius:10px;font-size:14.5px;}
+.glist button.on{background:var(--accent-soft);color:var(--accent);}
+.glist .cnt{background:var(--surface);border:1px solid var(--line);}
+#memberBox{padding:18px 20px;}
+.mtoolbar{gap:10px;margin-bottom:14px;}
+.mtoolbar .search{min-width:220px;}
+.mtoolbar .search::before{content:"";width:16px;height:16px;margin-left:12px;flex:0 0 auto;background:var(--muted);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/16px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/16px no-repeat;}
+.qadd{background:var(--sunken);border-radius:12px;padding:12px;margin:0 0 14px;gap:10px;}
+.ttable{border:1px solid var(--line);border-radius:12px;overflow:auto;}
+.mtable{min-width:900px;}
+.mtable .sub2{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.lt b{font-weight:600;}
+.racts{gap:8px;}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted);}
+/* ---- 會員頁首（檢測與報告） ---- */
+.mhead{padding-top:24px;}
+.crumb .qt,.crumb .mswitch select{color:var(--ink);}
+.crumb .back{width:40px;height:40px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-size:18px;}
+.crumb .back:hover{border-color:var(--accent);color:var(--accent);}
+.msub{font-size:14px;margin:4px 0 0 52px;}
+.mhead .ptabs{margin-top:16px;display:inline-flex;}
+/* ---- 檢測與報告：三欄（檢測項目／輸入／報告） ---- */
+.tnav{display:none;}
+@media (min-width:1280px){
+  .app.three{grid-template-columns:200px minmax(320px,380px) minmax(0,1fr);gap:20px;max-width:1520px;}
+  .app.three>.tnav{display:block;align-self:start;position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);padding:14px 10px;}
+  .app.three .tnav h2{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:2px 8px 10px;}
+  .app.three .tnav .ttabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;padding:0;background:none;border-radius:0;}
+  .app.three .tnav .ttabs>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;border-radius:10px;font-size:14.5px;text-align:left;}
+  .app.three .tnav .ttabs.slnav .sl-pill{border-radius:10px;}
+  .app.three .tnav .ttabs>button.has::after{margin-left:8px;}
+  .app.three.nopanel{grid-template-columns:minmax(0,1fr);max-width:1080px;}
+  .app.three.nopanel>.tnav{display:none;}
+}
+.panel{padding:20px;border-radius:var(--r-card);}
+#saveRow{border-radius:0 0 var(--r-card) var(--r-card);}
+#saveRow .btn{min-height:44px;}
+.mcard{border:1px solid var(--line);background:var(--sunken);border-radius:12px;}
+.rtools{gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);}
+.rtools .seg{border:0;}
+.empty{background:var(--surface);border:1px dashed var(--line-2);}
+/* ---- 群組 ---- */
+.gcard{padding:16px 18px;}
+.gcard:hover{border-color:var(--accent-2);}
+@media (max-width:860px){.page{padding:18px 14px 48px;} .phead{margin-bottom:14px;} .msub{margin-left:0;}}
+/* 會員頁：群組改為上方篩選列，表格取得完整寬度 */
+.orgwrap{grid-template-columns:minmax(0,1fr) !important;gap:14px;}
+.glist{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;}
+.glist button{width:auto;min-height:38px;padding:0 14px;gap:8px;border-radius:99px;border:1px solid var(--line);background:var(--surface);}
+.glist button:hover{border-color:var(--accent-2);background:var(--surface);}
+.glist button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.glist button.on .cnt{background:rgba(255,255,255,.2);color:#fff;border-color:transparent;}
+.glist .gh{padding:0 6px 0 4px;font-size:13px;}
+.mtable td{white-space:nowrap;}
+.dtbl td:nth-child(2){white-space:nowrap;}
+.dtbl td:first-child{white-space:nowrap;}
+@media print{.tnav{display:none !important;}}
+.glist.card{margin-bottom:0;}
+.ttabs.slnav>button.sl-at.has::after,.ttabs button.on.has::after{background:none !important;color:var(--accent-ink) !important;}
+/* ===== 報告頁首（UI 改版） ===== */
+:is(#report,.rpb) .rbrand{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;padding:0 0 12px;margin:0 0 14px;border-bottom:2px solid var(--accent);letter-spacing:0;}
+:is(#report,.rpb) .rbrand .rl{font-size:16px;font-weight:700;letter-spacing:.16em;color:var(--accent);}
+:is(#report,.rpb) .rbrand .rt{font-size:22px;font-weight:700;letter-spacing:.08em;color:var(--ink);text-align:center;}
+:is(#report,.rpb) .rbrand .rd{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.6;}
+:is(#report,.rpb) .rbrand .rd b{color:var(--ink);font-weight:600;}
+:is(#report,.rpb) .head{display:block !important;border:0 !important;padding:0 !important;margin:0 0 14px !important;}
+.rinfo{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:var(--surface);}
+.rinfo .ri{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;padding:9px 16px;border-left:1px solid var(--line);min-width:0;}
+.rinfo .ri:first-child{border-left:0;}
+.rinfo .ri span{font-size:12px;color:var(--muted);}
+.rinfo .ri b{font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;}
+.rinfo .ri:first-child b{font-size:19px;letter-spacing:.06em;}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:stretch;}
+.hero.nos{grid-template-columns:1fr;}
+.hero>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);min-width:0;}
+.hero h3{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
+.hero h3 small{font-size:11.5px;font-weight:500;color:var(--muted);}
+.hg{text-align:center;display:flex;flex-direction:column;align-items:center;}
+.hg h3{align-self:stretch;}
+.hg .gauge{width:100%;max-width:200px;height:auto;display:block;}
+.hgs{margin-top:2px;} .hgs .tag{font-size:14px;padding:3px 14px;}
+.hgt{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:var(--ink);text-align:center;}
+.hgd{margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:11.5px;color:var(--muted);}
+.hr ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
+.hr li{display:grid;grid-template-columns:5.2em 3.4em minmax(0,1fr);align-items:center;gap:6px;font-size:13px;padding:5px 8px;border-radius:8px;}
+.hr li .rr{font-variant-numeric:tabular-nums;font-weight:600;text-align:center;border-radius:6px;padding:1px 0;}
+.hr li.great .rr{background:var(--accent-soft);color:var(--accent);} .hr li.good .rr{background:var(--good-soft);color:var(--good-ink);}
+.hr li.mid .rr{background:var(--sunken);color:#3F5057;} .hr li.warn .rr{background:var(--warn-soft);color:var(--warn-ink);} .hr li.risk .rr{background:var(--risk-soft);color:var(--risk-ink);}
+.hr li .rn{font-weight:700;}
+.hr li .rm{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap;}
+.hr li{border:1.5px solid transparent;} .hr li.me{background:var(--sunken);border-color:var(--accent-2);}
+.hr li.me .rm{color:var(--accent);font-weight:700;}
+.hk h4{margin:6px 0 4px;font-size:12px;font-weight:600;color:var(--muted);}
+.hk h4:first-of-type{margin-top:0;}
+.hk ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+.hk li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;}
+.hk li i{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;margin-top:1px;}
+.hk li.ok i{background:var(--good-soft);color:var(--good-ink);} .hk li.no i{background:var(--warn-soft);color:var(--warn-ink);}
+.hk li b{margin-left:6px;font-weight:700;white-space:nowrap;}
+.hk .none{color:var(--muted);font-size:13px;margin:0;}
+:is(#report,.rpb) .overall{margin:12px 0 0 !important;padding:9px 14px !important;border:0;border-left:0;border-radius:10px;background:var(--accent-soft);color:var(--ink);font-size:14px;}
+.doms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px;}
+.dom{border:1px solid var(--line);border-radius:12px;padding:9px 12px 10px;background:var(--surface);display:flex;flex-direction:column;gap:3px;}
+.dom .dn{font-size:13px;font-weight:600;color:var(--muted);}
+.dom b{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink);}
+.dom b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px;}
+.dom .db{height:6px;border-radius:99px;background:var(--sunken);overflow:hidden;margin-top:3px;}
+.dom .db i{display:block;height:100%;border-radius:99px;}
+.dom.off b{color:var(--muted);font-size:20px;}
+.dom.off small{font-size:11.5px;color:var(--muted);}
+@media (max-width:760px){.hero{grid-template-columns:1fr;} .doms{grid-template-columns:repeat(2,minmax(0,1fr));} :is(#report) .rbrand{grid-template-columns:1fr;} :is(#report) .rbrand .rt,:is(#report) .rbrand .rd{text-align:left;}}
+.rpb .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr) !important;}
+.rpb .doms{grid-template-columns:repeat(5,minmax(0,1fr)) !important;}
+.rpage .rpb .rbrand{margin-bottom:12px;}
+.rpage .rph,.rpage .rpf{border-color:var(--line-2);}
+.rpage .rpb section.block>.cmphead h2 .sec-n,.sec-n{background:var(--accent);}
+.hero>.hg.csbadge{grid-column:1 !important;grid-row:1 !important;min-width:0;border:1px solid var(--line);border-top:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center;}
+.hero>.hr{grid-column:2;grid-row:1;} .hero>.hk{grid-column:3;grid-row:1;}
+.hero.nos>.hk{grid-column:1;}
+.hr li .rm{white-space:normal !important;line-height:1.3;}
+.hr li{grid-template-columns:5em 3.2em minmax(0,1fr) !important;}
+@media (max-width:560px){.kpi{flex-direction:column;gap:8px;padding:14px;} .kpi .kv{font-size:28px;}}
+.mhead .ptabs{max-width:100%;overflow-x:auto;}
+#gTabs{display:inline-flex;max-width:100%;overflow-x:auto;}
+/* 全螢幕：下方工具列平常收起，滑鼠移到畫面底部才滑出 */
+.fbook.max .fb-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;margin:0;padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(13,40,43,0),rgba(13,40,43,.88) 45%);transform:translateY(100%);opacity:0;pointer-events:none;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease;}
+.fbook.max.bar-on .fb-bar{transform:none;opacity:1;pointer-events:auto;}
+.fbook.max .fb-hot{position:fixed;left:0;right:0;bottom:0;height:18px;z-index:5;}
+.fbook:not(.max) .fb-hot{display:none;}
+@media (hover:none){.fbook.max .fb-bar{transform:none;opacity:1;pointer-events:auto;}}
+@media (prefers-reduced-motion:reduce){.fbook.max .fb-bar{transition:none;}}
+.hr li .rm{display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
+.hr li .rm b{font-weight:700;color:var(--accent);font-size:11.5px;}
+.hr li .rm small{font-size:11px;color:var(--muted);}
+.rpb .hero.nos,.hero.nos{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;}
+.hero.nos>.hn{grid-column:1;grid-row:1;} .hero.nos>.hk{grid-column:2;grid-row:1;}
+.hn p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted);}
 </style>
 </head>
 <body>
@@ -988,6 +1310,7 @@ fieldset.coll>.ctog{top:-15px;}
 <!-- ========== 側欄 ========== -->
 <nav class="side" aria-label="主選單">
   <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-5h6v5"/><path d="M8 9h1.5M14.5 9H16M8 12.5h1.5M14.5 12.5H16"/></svg></span><div><b>曼齡診所</b><small>個人化健康與運動<br>功能評估系統</small></div></div>
+  <button type="button" class="navtoggle" id="navToggle" aria-expanded="true" title="收起側欄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9 4.5v15"/><path d="M15.5 10l-2 2 2 2"/></svg><span>收起側欄</span></button>
   <div class="navlist">
     <button type="button" class="nav" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>首頁</span></button>
     <button type="button" class="nav" data-page="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span>會員</span></button>
@@ -995,7 +1318,6 @@ fieldset.coll>.ctog{top:-15px;}
     <button type="button" class="nav" data-page="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.7-3.6 3-5.3 5.5-5.3s4.8 1.7 5.5 5.3"/><path d="M14.5 15.2c.8-.4 1.6-.6 2.5-.6 2.2 0 4 1.5 4.5 4.6"/></svg><span>群組</span></button>
     <button type="button" class="nav" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>資料與設定</span></button>
   </div>
-  <button type="button" class="navtoggle" id="navToggle" aria-expanded="true" title="收起側欄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9 4.5v15"/><path d="M15.5 10l-2 2 2 2"/></svg><span>收起側欄</span></button>
   <button type="button" class="navfile" id="navFile" data-page="settings"></button>
 </nav>
 
@@ -1003,7 +1325,7 @@ fieldset.coll>.ctog{top:-15px;}
 
 <!-- ========== 首頁 ========== -->
 <section class="page" id="pg-home" hidden>
-  <h1 class="ptitle">首頁</h1>
+  <div class="phead"><h1 class="ptitle">首頁</h1><div class="pact" id="homeAct"></div></div>
   <div id="homeBody"></div>
 </section>
 
@@ -1052,7 +1374,8 @@ fieldset.coll>.ctog{top:-15px;}
       <button type="button" class="btn primary" id="qaAdd">＋ 加入</button>
     </div>
     <p class="msg" id="listMsg"></p>
-    <div class="ttable"><table class="mtable"><thead><tr><th>姓名</th><th>性別</th><th>年齡</th><th>最近檢測</th><th>檢測次數</th><th>狀態</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="mlist"></tbody></table></div>
+    <div class="ttable"><table class="mtable"><thead><tr><th>姓名</th><th>性別</th><th>年齡</th><th>電話</th><th>最近檢測</th><th>檢測次數</th><th>綜合分數</th><th>狀態</th><th>操作</th></tr></thead><tbody id="mlist"></tbody></table></div>
+    <div class="mfoot" id="mFoot"></div>
     <p class="hint" id="dbNote">正在連線會員資料…</p>
   </div>
   </div>
@@ -1216,11 +1539,11 @@ fieldset.coll>.ctog{top:-15px;}
 
     <fieldset class="tpanel" data-tab="grip" hidden>
       <legend>握力 HGS</legend>
-      <p class="hint">依 AWGS 建議：左右手各測 2–3 次，各填最大值。報告以兩手中較大的一隻與同齡比較，並檢查左右差異。</p>
+      <p class="hint">直接填 InBody 報告上的 HGS 數值即可（InBody 只顯示一個數值，系統當作「單手最大」計算，與 AWGS 門檻比較）。有另外分左右手測時，才填下面兩格，報告會多顯示左右差異。</p>
       <div class="grid2">
-        <div class="field"><label for="gripR">右手（最大值）</label><div class="inwrap"><input id="gripR" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span></div></div>
-        <div class="field"><label for="gripL">左手（最大值）</label><div class="inwrap"><input id="gripL" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span></div></div>
-        <div class="field full"><label for="hgs">沒有分左右時才填這裡（舊方式）</label><div class="inwrap"><input id="hgs" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span><select id="hgsType" class="usel" aria-label="HGS 計算方式"><option value="sum">雙手合計</option><option value="max">單手最大</option></select></div></div>
+        <div class="field full"><label for="hgs">InBody 握力 HGS</label><div class="inwrap"><input id="hgs" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span><select id="hgsType" class="usel" aria-label="HGS 計算方式"><option value="max">單手最大</option><option value="sum">雙手合計</option></select></div></div>
+        <div class="field"><label for="gripR">右手（選填）</label><div class="inwrap"><input id="gripR" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span></div></div>
+        <div class="field"><label for="gripL">左手（選填）</label><div class="inwrap"><input id="gripL" type="number" inputmode="decimal" step="0.1"><span class="u">kg</span></div></div>
       </div>
     </fieldset>
 
@@ -1406,7 +1729,7 @@ function derive(d){
   var lp=leftPct(d); r.asym=lp!=null?Math.abs(100-2*lp)/Math.max(lp,100-lp)*100:null;
   r.smi=d.smi!=null?d.smi:(d.asm!=null&&d.height?d.asm/Math.pow(d.height/100,2):null);
   if(d.gripR!=null||d.gripL!=null){r.hgs=Math.max(d.gripR||0,d.gripL||0);r.hgsType="max";}
-  else if(d.hgs!=null){r.hgs=d.hgs;r.hgsType=d.hgsType||"sum";}
+  else if(d.hgs!=null){r.hgs=d.hgs;r.hgsType=d.hgsType||"max";}
   else r.hgs=null;
   r.cmj=d.cmjH!=null?d.cmjH:null; r.cmjRel=(d.cmjPow!=null&&d.weight)?d.cmjPow/d.weight:null; r.rsi=d.cmjRsi!=null?d.cmjRsi:null;
   r.cmjAsym=(d.cmjLp!=null&&d.cmjLp>0&&d.cmjLp<100)?Math.abs(100-2*d.cmjLp)/Math.max(d.cmjLp,100-d.cmjLp)*100:null;
@@ -1554,8 +1877,8 @@ function awgsCut(k,sex,age){
   return null;
 }
 function fatScale(sex,age,bb){
-  if(age>=18) return sex==="M"?{min:5,zones:[{to:10,label:"過低",tone:"warn"},{to:17,label:"偏低",tone:"mid"},{to:23,label:"標準",tone:"good"},{to:25,label:"偏高",tone:"warn"},{to:40,label:"肥胖",tone:"risk"}]}
-    :{min:10,zones:[{to:15,label:"過低",tone:"warn"},{to:20,label:"偏低",tone:"mid"},{to:27,label:"標準",tone:"good"},{to:30,label:"偏高",tone:"warn"},{to:45,label:"肥胖",tone:"risk"}]};
+  if(age>=18) return sex==="M"?{min:5,zones:[{to:10,label:"過低",tone:"warn"},{to:17,label:"偏低",tone:"mid"},{to:23,label:"標準",tone:"good"},{to:25,label:"偏高",tone:"warn"},{to:40,label:"達肥胖標準",tone:"risk"}]}
+    :{min:10,zones:[{to:15,label:"過低",tone:"warn"},{to:20,label:"偏低",tone:"mid"},{to:27,label:"標準",tone:"good"},{to:30,label:"偏高",tone:"warn"},{to:45,label:"達肥胖標準",tone:"risk"}]};
   var n=getN("fat",sex,bb); if(!n) return null;
   var r1=function(v){return Math.round(v*10)/10;};
   return {min:Math.max(3,r1(n[0]-2.5*n[1])),zones:[{to:r1(n[0]-1.28*n[1]),label:"偏低",tone:"mid"},{to:r1(n[0]+0.67*n[1]),label:"標準",tone:"good"},{to:r1(n[0]+1.28*n[1]),label:"偏高",tone:"warn"},{to:r1(n[0]+2.5*n[1]),label:"過高",tone:"risk"}]};
@@ -1682,9 +2005,9 @@ function axisValues(d,sex,age){
     if(age>=18){var fm=sex==="M"?20:23.5, fo=sex==="M"?25:30; o.fat=mk(r.fat,1,"%",fm,(fo-fm)/1.28,-1);}
     else{N=getN("fat",sex,bb); if(N) o.fat=mk(r.fat,1,"%",N[0],N[1],-1); else o.__noref.fat={v:r.fat,dp:1,unit:"%"};}
   }
-  var mm=d.moti; if(mm&&mm.risk!=null) o.post=mk(mm.risk,0,"分",33,26,-1);
-  if(mm&&mm.core&&mm.core.idx!=null) o.mcore=mk(mm.core.idx,0,"分",33,26,-1);
-  if(mm&&mm.bal&&mm.bal.idx!=null) o.mbal=mk(mm.bal.idx,0,"分",30,24,-1);
+  var mm=d.moti; if(mm&&mm.risk!=null) o.post=mk(mm.risk,0,"指數",33,26,-1);
+  if(mm&&mm.core&&mm.core.idx!=null) o.mcore=mk(mm.core.idx,0,"指數",33,26,-1);
+  if(mm&&mm.bal&&mm.bal.idx!=null) o.mbal=mk(mm.bal.idx,0,"指數",30,24,-1);
   if(age>=18&&r.visc!=null){ if(r.vtype==="area") o.visc=mk(r.visc,0,"cm²",100,60,-1); else o.visc=mk(r.visc,0,"級",9.5,6,-1); o.visc.z=Math.max(-1.5,Math.min(1.5,o.visc.z)); }
   if(age>=18&&d.height&&d.weight){var bmiv=d.weight/Math.pow(d.height/100,2); o.bmi={v:bmiv,dp:1,unit:"kg/m²",avg:21.25,sd:2.15,dir:1,pre:"",z:1.28*(1-Math.abs(bmiv-21.25)/2.75),target:21.25};}
   if(!o.mass&&r.smi!=null&&age>=18){var ac=awgsCut("mass",sex,age), sd0=sex==="M"?0.8:0.65; o.mass=mk(r.smi,2,"kg/m²",ac+1.28*sd0,sd0,1); o.mass.awgs=ac; if(o.__noref) delete o.__noref.mass;}
@@ -1906,8 +2229,8 @@ function render(){
       cards.body+=metric("體脂肪率",f1(d.fat),"%",Z_ZONES,Math.max(-2.49,Math.min(2.49,-fyz)),'同齡'+sexTxt+'參考約 <b>'+fyn[0]+'%</b>（'+nSrc("fat",d.sex,b)+'）。兒童與青少年的體脂肪會隨發育變化，成人的健康標準不適用，建議搭配 BMI 生長曲線一起判讀。',0);}
     else cards.body+=plainCard("體脂肪率",f1(d.fat),"%",'此年齡層沒有同齡參考值。');
   }else if(d.fat!==null){
-    var fScale=M?{min:5,zones:[{to:10,label:"過低",tone:"warn"},{to:17,label:"偏低",tone:"mid"},{to:23,label:"標準",tone:"good"},{to:25,label:"偏高",tone:"warn"},{to:40,label:"過高",tone:"risk"}]}
-                :{min:10,zones:[{to:15,label:"過低",tone:"warn"},{to:20,label:"偏低",tone:"mid"},{to:27,label:"標準",tone:"good"},{to:30,label:"偏高",tone:"warn"},{to:45,label:"過高",tone:"risk"}]};
+    var fScale=M?{min:5,zones:[{to:10,label:"過低",tone:"warn"},{to:17,label:"偏低",tone:"mid"},{to:23,label:"標準",tone:"good"},{to:25,label:"偏高",tone:"warn"},{to:40,label:"達肥胖標準",tone:"risk"}]}
+                :{min:10,zones:[{to:15,label:"過低",tone:"warn"},{to:20,label:"偏低",tone:"mid"},{to:27,label:"標準",tone:"good"},{to:30,label:"偏高",tone:"warn"},{to:45,label:"達肥胖標準",tone:"risk"}]};
     var fz=zoneOf(fScale,d.fat); tally(fz.tone); if(fz.tone==="risk"||(fz.tone==="warn"&&d.fat>(M?23:27))) flags.highFat=fz.tone;
     cards.body+=metric("體脂肪率",f1(d.fat),"%",fScale,Math.min(fScale.zones[4].to-0.1,Math.max(fScale.min,d.fat)),
       '健康標準約 '+(M?"17–23%":"20–27%")+'，'+(M?"25%":"30%")+' 以上屬肥胖（國健署）。',M?25:30);
@@ -1934,12 +2257,12 @@ function render(){
     var lScale={min:0,zones:[{to:3,label:"優秀",tone:"great"},{to:6,label:"良好",tone:"good"},{to:10,label:"注意",tone:"warn"},{to:20,label:"失衡",tone:"risk"}]};
     var lz=zoneOf(lScale,la); tally(lz.tone); if(la>=6){flags.legAsym=la; flags.legWeak=lw;}
     cards.body+=metric("左右腳肌肉量差異",f1(la),"%",lScale,Math.min(19.9,la),
-      '左 '+d.legL+' kg／右 '+d.legR+' kg'+(la>=3?'，'+lw+'腳肌肉量較少':'')+'。可對照上方出力差異：肌肉量差不多但出力差很多，多半是神經控制或疼痛造成。');
+      '左 '+d.legL+' kg／右 '+d.legR+' kg'+(la>=3?'，'+lw+'腳肌肉量較少':'')+'。可對照 CMJ 或 IMTP 的左右出力差異：肌肉量差不多但出力差很多，多半是神經控制或疼痛造成。');
   }
 
   var gripCut=awgsMid?(M?34:20):(M?28:18);
   if(d.hgs!==null){
-    var hType=d.hgsType||"sum", hand=hType==="sum"?d.hgs/2:d.hgs;
+    var hType=d.hgsType||"max", hand=hType==="sum"?d.hgs/2:d.hgs;
     if(hand<gripCut&&awgsOn) flags.lowGrip=true;
     var gn=getN("grip",d.sex,b);
     if(!gn){cards.grip+=plainCard("握力 HGS",f1(d.hgs),"kg",(gR!==null||gL!==null?'右手 '+(gR!==null?f1(gR):"—")+'／左手 '+(gL!==null?f1(gL):"—")+' kg。':'')+(awgsOn?'AWGS 2025 門檻：單手低於 <b>'+gripCut+' kg</b>'+(hand<gripCut?'，<b>目前低於門檻</b>。':'，目前在門檻以上。'):'')+'同齡比較的參考值建立中。');}
@@ -2110,6 +2433,13 @@ function render(){
 /* ---------- 報告（客人與教練共用） ---------- */
 var AX_CMP={str:"rel",exp:"ratio",jump:"cmj",bal:"asym",grip:"hgs",mass:"smi",smm:"smm",fat:"fat",visc:"visc",post:"motiRisk",mcore:"coreIdx",mbal:"balIdx"};
 function rateOf(k,cd,av,fl){
+  var ax0=Object.keys(AX_CMP).find(function(a){return AX_CMP[a]===k;});
+  if(ax0&&av[ax0]&&k!=="hgs"&&k!=="smi"&&cd.age!=null){
+    /* 與判讀卡片用同一套分級 */
+    var x0=av[ax0], Z0=axZone(ax0,x0,cd,band(cd.age)), st0=[Z0.zz.label,Z0.zz.tone==="great"?"good":Z0.zz.tone];
+    if(k==="fat"&&cd.age>=18&&cd.fat>=(cd.sex==="M"?25:30)) st0=["達肥胖標準","risk"];
+    st0=axStatusFix(ax0,x0,cd,fl,st0); return st0;
+  }
   if(k==="fat"&&cd.fat!=null&&cd.age!=null){var fs=fatScale(cd.sex,cd.age,band(cd.age)); if(fs){var fz=zoneOf(fs,Math.min(fs.zones[fs.zones.length-1].to-0.1,Math.max(fs.min,cd.fat))); return [cd.age>=18&&cd.fat>=(cd.sex==="M"?25:30)?"達肥胖標準":fz.label,fz.tone==="great"?"good":fz.tone];}}
   if(k==="asym"&&cd.asym!=null){var az=zoneOf(asymScale(),Math.min(29.9,cd.asym)); return [az.label,az.tone==="great"?"good":az.tone];}
   if(fl&&k==="smi"&&cd.smi!=null&&cd.age>=18) return fl.lowMass?["低肌肉症","risk"]:["肌肉正常","good"];
@@ -2169,8 +2499,16 @@ function postInterp(m,lab){
   var it=motiItems(m).filter(function(x){return x.sev===2;}).map(function(x){return x.name;});
   return "體態失衡風險屬「"+lab+"」"+(it.length?"，危險等級：" +it.join("、")+"。":"。");
 }
-function smmInterp(lab,x,d){
+/* 卡片、摘要、完整數據共用的狀態修正，避免同一項目三種說法 */
+function smmLow(x,d){var M=d.sex==="M"; return x&&x.v!=null&&x.v<(M?29:20);}
+function axStatusFix(k,x,d,flags,st){
+  if(k==="smm"&&(st[1]==="good"||st[1]==="great")&&((flags&&flags.lowMass)||smmLow(x,d))) return ["總量偏少","warn"];
+  return st;
+}
+function smmInterp(lab,x,d,lowMass){
   var M=d.sex==="M", lo=M?29:20, hi=M?33:24, act=M?35:26, kg=x.v>=act?"已達規律運動者的水準（"+act+" kg 以上）":x.v>=lo?"在一般體型範圍（"+lo+"–"+hi+" kg）":"低於一般體型範圍（"+lo+"–"+hi+" kg）";
+  var low=lowMass||x.v<lo;
+  if(low&&lab!=="偏低") return "骨骼肌佔體重的比例在理想範圍，但這是因為體重較輕；骨骼肌重"+kg+(lowMass?"，SMI 也低於標準":"")+"，肌肉總量仍不足，建議以增肌為目標。";
   return (lab==="偏低"?"骨骼肌佔體重比例偏低，建議以增肌為目標；":lab==="優秀"?"骨骼肌佔體重比例高於理想範圍，肌肉量充足；":"骨骼肌佔體重比例在理想範圍；")+"骨骼肌重"+kg+"。";
 }
 function fatInterp(lab,v,d){
@@ -2199,10 +2537,10 @@ function chipH(t,tone){return '<span class="chip '+(tone||"mid")+'">'+t+'</span>
 function comboHTML(c,cd,d,num){
   var M=d.sex==="M", mt=curMoti||{}, core=mt.core||{it:{}}, bal=mt.bal||{it:{}};
   if(reportMode!=="pro"){core={it:{}}; bal={it:{}};}
-  var hasIB=cd.fat!=null||cd.smi!=null||cd.smm!=null, hasFP=cd.pf!=null, hasMT=mt.risk!=null||core.idx!=null||bal.idx!=null||Object.keys(mt.mo||{}).length>0;
+  var hasIB=cd.fat!=null||cd.smi!=null||cd.smm!=null, hasFP=cd.pf!=null||cd.cmj!=null||d.cmjLp!=null, hasMT=mt.risk!=null||core.idx!=null||bal.idx!=null||Object.keys(mt.mo||{}).length>0;
   if((hasIB?1:0)+(hasFP?1:0)+(hasMT?1:0)<2) return "";
   // 弱側
-  var lp=d.pfLp, fpW=null, fpD=null; if(lp!=null&&lp>0&&lp<100){fpD=Math.abs(100-2*lp)/Math.max(lp,100-lp)*100; if(fpD>=5) fpW=lp<50?"左":"右";}
+  var lpIM=d.pfLp!=null&&d.pfLp>0&&d.pfLp<100, lp=lpIM?d.pfLp:d.cmjLp, fpSrc=lpIM?"":"跳躍時", fpW=null, fpD=null; if(lp!=null&&lp>0&&lp<100){fpD=Math.abs(100-2*lp)/Math.max(lp,100-lp)*100; if(fpD>=5) fpW=lp<50?"左":"右";}
   var ibW=null, ibD=null; if(d.legL!=null&&d.legR!=null&&Math.max(d.legL,d.legR)>0){ibD=Math.abs(d.legL-d.legR)/Math.max(d.legL,d.legR)*100; if(ibD>=3) ibW=d.legL<d.legR?"左":"右";}
   var bi=bal.it||{}, sw=function(a,b){return (bi[a]&&bi[a].v!=null?bi[a].v:0)+(bi[b]&&bi[b].v!=null?bi[b].v:0);}, swL=sw("lLR","lAP"), swR=sw("rLR","rAP"), mtW=null, mtD=null;
   if(swL&&swR){mtD=Math.abs(swL-swR)/Math.max(swL,swR)*100; if(mtD>=30) mtW=swL>swR?"左":"右";}
@@ -2210,16 +2548,17 @@ function comboHTML(c,cd,d,num){
   function cell(v,tone){return '<td>'+(v==null?'<span class="nod">—</span>':v+(tone?' '+chipH(tone[0],tone[1]):''))+'</td>';}
   // 對照表
   var rows=[];
-  var smiCut=M?7.0:5.7, smiT=cd.smi!=null?(cd.smi<smiCut?["低肌肉症","risk"]:["正常","good"]):null;
+  var smiCut=M?7.0:5.7, smiT=cd.smi!=null&&d.age>=18?(cd.smi<smiCut?["低肌肉症","risk"]:["正常","good"]):null; /* 未滿 18 歲不套用成人 SMI 門檻，與卡片一致 */
   var sp=cd.smm!=null&&d.weight?cd.smm/d.weight*100:null, smmT=sp!=null&&d.age>=18?(sp<(M?43:35)?["偏低","warn"]:["理想","good"]):null;
   var ex=cd.ratio, exT=ex!=null?(ex<45?["不足","risk"]:ex<55?["偏低","warn"]:["正常","good"]):null;
   rows.push(["肌肉與力量",
     cd.smi!=null?'SMI '+fmt(cd.smi,2)+(cd.smm!=null?'、SMM '+fmt(cd.smm,1)+' kg':''):null, smiT||smmT,
-    cd.pf!=null?'峰值 '+f0(cd.pf)+' N'+(cd.rel!=null?'（'+f1(cd.rel)+' N/kg）':''):null, null,
+    cd.pf!=null?'峰值 '+f0(cd.pf)+' N'+(cd.rel!=null?'（'+f1(cd.rel)+' N/kg）':''):cd.cmj!=null?'跳躍 '+f1(cd.cmj)+' cm':null,
+    cd.pf==null&&cd.cmj!=null&&c.av&&c.av.jump&&c.av.jump.z!=null?(c.av.jump.z<-1.28?["不足","risk"]:c.av.jump.z<-0.67?["偏低","warn"]:["正常","good"]):null,
     core.idx!=null?'核心失衡 '+f0(core.idx):null, core.idx!=null?[MOTI_LV[extLv("core",core.idx)],lvTone(extLv("core",core.idx))]:null]);
   rows.push(["左右平衡",
     ibD!=null?(ibW?ibW+'腳肌肉少 '+f1(ibD)+'%':'兩腳肌肉接近'):null, ibD!=null?(ibD>=6?["注意","warn"]:["均衡","good"]):null,
-    fpD!=null?(fpW?fpW+'腳出力少 '+f1(fpD)+'%':'兩腳出力接近'):null, fpD!=null?(fpD>=15?["失衡","risk"]:fpD>=10?["注意","warn"]:["均衡","good"]):null,
+    fpD!=null?fpSrc+(fpW?fpW+'腳出力少 '+f1(fpD)+'%':'兩腳出力接近'):null, fpD!=null?(fpD>=15?["失衡","risk"]:fpD>=10?["注意","warn"]:["均衡","good"]):null,
     mtD!=null?(mtW?mtW+'腳站立晃動較大':'兩腳穩定度接近'):null, mtD!=null?(mtW?["注意","warn"]:["均衡","good"]):null]);
   rows.push(["姿勢與核心",
     null,null,
@@ -2230,7 +2569,7 @@ function comboHTML(c,cd,d,num){
     cd.fat!=null?'體脂 '+f1(cd.fat)+'%':null, cd.fat!=null&&d.age>=18?(cd.fat>=(M?25:30)?["達肥胖標準","risk"]:cd.fat>=(M?23:27)?["偏高","warn"]:["標準","good"]):null,
     ex!=null?'快速出力 '+f0(ex)+'%':null, exT,
     bal.idx!=null?'平衡失衡 '+f0(bal.idx):null, bal.idx!=null?[MOTI_LV[extLv("bal",bal.idx)],lvTone(extLv("bal",bal.idx))]:null]);
-  var tbl='<div class="tcard"><table class="cmp combo"><tr><th>面向</th><th>InBody 身體組成</th><th>測力板 IMTP</th><th>Moti 體態與功能</th></tr>'+
+  var tbl='<div class="tcard"><table class="cmp combo"><tr><th>面向</th><th>InBody 身體組成</th><th>測力板</th><th>Moti 體態與功能</th></tr>'+
     rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+cell(r[1],r[2])+cell(r[3],r[4])+cell(r[5],r[6])+'</tr>';}).join("")+'</table></div>';
   // 交叉判讀
   var ins=[]; COMBO_COVER=[];
@@ -2244,7 +2583,7 @@ function comboHTML(c,cd,d,num){
   if(core.idx!=null&&extLv("core",core.idx)>=1&&hasFP) ins.push({tone:extLv("core",core.idx)===2?"risk":"warn",t:"核心控制影響力量發揮",ev:"Moti 核心失衡 "+f0(core.idx)+"；測力板峰值 "+f0(cd.pf)+" N",a:"力量需要穩定的軀幹傳遞到地面，核心穩定與髖鉸鏈訓練要和肌力訓練同步進行。"});
   if(bal.idx!=null&&extLv("bal",bal.idx)>=1&&ex!=null&&ex<55) COMBO_COVER.push("單腳平衡失衡","快速出力不足");
   if(bal.idx!=null&&extLv("bal",bal.idx)>=1&&ex!=null&&ex<55) ins.push({tone:"risk",t:"平衡不穩合併出力反應慢",ev:"Moti 平衡失衡 "+f0(bal.idx)+"；快速出力 "+f0(ex)+"%",a:"絆到時較難及時踩穩，加入快速起身、跨步與單腳平衡練習。"});
-  if(cd.smi!=null&&cd.smi<smiCut&&(core.idx!=null&&extLv("core",core.idx)>=1||bal.idx!=null&&extLv("bal",bal.idx)>=1)) ins.push({tone:"warn",t:"肌肉量不足合併控制問題",ev:"InBody SMI "+fmt(cd.smi,2)+"；Moti "+(core.idx!=null?"核心失衡 "+f0(core.idx):"")+(bal.idx!=null?(core.idx!=null?"、":"")+"平衡失衡 "+f0(bal.idx):""),a:"先以阻力訓練增加肌肉量，同時加入穩定與平衡練習。"});
+  if(cd.smi!=null&&d.age>=18&&cd.smi<smiCut&&(core.idx!=null&&extLv("core",core.idx)>=1||bal.idx!=null&&extLv("bal",bal.idx)>=1)) ins.push({tone:"warn",t:"肌肉量不足合併控制問題",ev:"InBody SMI "+fmt(cd.smi,2)+"；Moti "+(core.idx!=null?"核心失衡 "+f0(core.idx):"")+(bal.idx!=null?(core.idx!=null?"、":"")+"平衡失衡 "+f0(bal.idx):""),a:"先以阻力訓練增加肌肉量，同時加入穩定與平衡練習。"});
   var lordD=mt.mo&&mt.mo.lord&&mt.mo.lord.lvl===2;
   if(cd.fat!=null&&d.age>=18&&cd.fat>=(M?25:30)&&(lordD||bal.idx!=null&&extLv("bal",bal.idx)>=1)) ins.push({tone:"warn",t:"體重負荷加重姿勢與平衡負擔",ev:"InBody 體脂 "+f1(cd.fat)+"%；Moti "+(lordD?"腰椎前凸危險":"平衡失衡 "+f0(bal.idx)),a:"減脂可降低腰部與下肢負擔，搭配核心與臀部訓練。"});
   var bk=core.it&&core.it.backFlex&&core.it.backFlex.lvl===2, kp=mt.mo&&mt.mo.kypho&&mt.mo.kypho.lvl===2;
@@ -2311,7 +2650,9 @@ function axScoreD(k,x,d,b,flags){
   if(k==="mass"&&flags&&flags.lowMass) return [TONE_PTS.risk,"低肌肉症"];
   var Z=axZone(k,x,d,b);
   if(Z.sc===Z_ZONES&&x.z!=null&&isFinite(x.z)){var pc=pct(Z.rx); return [pc,"同齡第 "+pc+" 百分位"];}
-  return TONE_PTS[Z.zz.tone]!=null?[TONE_PTS[Z.zz.tone],Z.zz.label]:null;
+  var st=[Z.zz.label,Z.zz.tone];
+  if(flags) st=axStatusFix(k,x,d,flags,st); /* 與卡片一致（例如骨骼肌比例理想但總量偏少） */
+  return TONE_PTS[st[1]]!=null?[TONE_PTS[st[1]],st[0]]:null;
 }
 function axScore(k,x,d,b,flags){var r=axScoreD(k,x,d,b,flags); return r?r[0]:null;}
 function calcScore(av,d,b,flags,balL,balR){
@@ -2384,13 +2725,13 @@ function scoreNormHTML(c,pro){
   var diff=avg!=null?tot-avg:null;
   var t1=diff==null?'':(diff>=3?'高於同齡平均水準 <b>'+diff+'</b> 分':diff<=-3?'低於同齡平均水準 <b>'+(-diff)+'</b> 分':'與同齡平均水準相當');
   /* 客戶版：排名低於 10% 時不顯示（專業版一律顯示） */
-  var t2=P.p!=null&&(pro||P.p>=10)?'贏過本中心 '+grp+'的 <b>'+P.p+'%</b>（'+P.n+' 人）':(pro&&P.p==null?'本中心'+grp+'累積 '+P.n+' 人，滿 '+OWN_MIN+' 人後顯示排名':'');
+  var t2=P.p!=null&&(pro||P.p>=10)?'贏過本中心 '+grp+'的 <b>'+P.p+'%</b>（'+P.n+' 人）':'';
   var gi=SCORE_GROUPS.indexOf(g), glo=gi>0?SCORE_GROUPS[gi-1].to:0, grng=g.to>=999?glo+' 歲以上':glo===0?g.to+' 歲以下':glo+'–'+(g.to-1)+' 歲';
   var t0=(S.csrc==="own"?'在本中心 '+grp+'中':'在'+esc(g.n)+'組（'+grng+'）')+'屬於<span class="sn-stage '+["risk","warn","mid","good","great"][4-S.si]+'">'+S.stage+'</span>';
   return '<div class="snorm"><div class="sn-txt"><span class="sn-lbl">綜合分數常模</span>'+t0+(t1?'<span class="sn-dot">・</span>'+t1:'')+(t2?'<span class="sn-dot">・</span>'+t2:'')+'</div>'+
     '<div class="sn-bar">'+band+am+mk+'</div>'+
     '<div class="sn-axis"><span>0</span><span>100</span></div>'+
-    (pro?'<p class="sn-note">階段門檻：'+(S.csrc==="own"?'依本中心 '+S.cn+' 位'+grp+'的綜合分數百分位（優秀 前 10%、良好 第 70–90、一般 第 30–70、待加強 第 10–30、需改善 後 10%）':'預設門檻（'+esc(g.n)+'組）；本中心'+grp+'累積 '+S.cn+' 人，滿 '+OWN_MIN+' 人後自動改用自家資料的百分位')+'。同齡平均水準：把每個項目都換成'+grp+'的平均值（公開常模；沒有公開常模的 Moti 指數以平均級 60 分計），用同一套公式算出的分數。</p>':'')+'</div>';
+    '</div>';
 }
 
 function scoreHTML(c,pro){
@@ -2407,6 +2748,58 @@ function scoreHTML(c,pro){
   if(pro) h+='<div class="cscut">優秀≥'+cut[0]+'・良好≥'+cut[1]+'・一般≥'+cut[2]+'・待加強≥'+cut[3]+'</div>';
   return h+'</div>';
 }
+
+/* ---------- 報告頁首（UI 改版）：基本資料列＋綜合分數儀表＋分數區間＋本次重點＋各面向分數。數值全部來自既有計算，不另外換算 ---------- */
+var TONE_VAR={great:"var(--great)",good:"var(--good)",mid:"var(--mid)",warn:"var(--warn)",risk:"var(--risk)"};
+function gaugeSVG(v,tone){
+  var r=78, cx=100, cy=96, a0=Math.PI, frac=Math.max(0,Math.min(100,v))/100, a1=Math.PI*(1-frac);
+  function P(a){return (cx+r*Math.cos(a)).toFixed(1)+" "+(cy-r*Math.sin(a)).toFixed(1);}
+  var bg='<path d="M '+P(a0)+' A '+r+' '+r+' 0 0 1 '+P(0)+'" fill="none" stroke="var(--sunken)" stroke-width="16" stroke-linecap="round"/>';
+  var fg=frac>0.005?'<path d="M '+P(a0)+' A '+r+' '+r+' 0 0 1 '+P(a1)+'" fill="none" stroke="'+TONE_VAR[tone]+'" stroke-width="16" stroke-linecap="round"/>':'';
+  return '<svg class="gauge" viewBox="0 0 200 112" role="img" aria-label="綜合分數 '+v+' 分（滿分 100）">'+bg+fg+
+    '<text x="100" y="84" text-anchor="middle" font-size="46" font-weight="700" fill="var(--ink)" '+SVG_FONT+'>'+v+'</text>'+
+    '<text x="100" y="106" text-anchor="middle" font-size="12" fill="var(--muted)" '+SVG_FONT+'>/ 100</text></svg>';
+}
+function rptHeadHTML(c,pro,good,work,overall,next){
+  var d=c.d, S=calcScore(c.av,d,c.b,c.flags,d.balL,d.balR);
+  var cmp=BAND_LABEL[c.b]+c.sexTxt+(curPop==="ath"&&usedAth?'運動員':'')+(curPop==="ath"&&!usedAth?'（尚無運動員參考值，暫以一般同齡比較）':curPop==="ath"&&usedGen?'（部分項目暫以一般同齡比較）':'');
+  function cell(l,v){return '<div class="ri"><span>'+l+'</span><b>'+v+'</b></div>';}
+  var h='<div class="rbrand"><span class="rl">曼齡診所</span><span class="rt">健康與運動功能評估報告</span><span class="rd">'+(d.date?'檢測日期 <b>'+esc(d.date)+'</b>':'')+(next?'<br>建議下次檢測 <b>'+next+'</b>':'')+'</span></div>';
+  h+='<header class="head"><h2 class="who sr-only">'+esc(c.name)+'</h2><div class="rinfo">'+cell("姓名",esc(c.name))+cell("年齡",d.age+' 歲')+cell("性別",c.sexTxt)+
+    (d.height!=null?cell("身高",fmt(d.height,1).replace(/\.0$/,"")+' cm'):'')+cell("體重",fmt(d.weight,1).replace(/\.0$/,"")+' kg')+
+    cell("比較對象",esc(cmp))+(selected&&selected.cat==="ath"?cell("類別",'運動員'+(selected.sport?'（'+esc(selected.sport)+'）':'')):'')+'</div></header>';
+  /* 綜合分數 */
+  var gauge="", ranges="";
+  if(S){
+    var tot=Math.round(S.total), tone=["risk","warn","mid","good","great"][4-S.si], A=calcAvgScore(c.av,d,c.b,d.balL,d.balR), avg=A!=null?Math.round(A):null, diff=avg!=null?tot-avg:null;
+    var P=scorePctOwn(d.sex,c.b,tot), grp=BAND_LABEL[c.b]+(d.sex==="M"?"男性":"女性"), g=S.g, cut=S.cut;
+    var dl=null, tag=c.pt&&c.pt.date?esc(c.pt.date):"上次";
+    if(c.pav&&c.pt){var pf=c.pt, PS=calcScore(c.pav,{sex:d.sex,age:pf.age!=null?pf.age:d.age},c.b,null,pf.balL,pf.balR); if(PS) dl=tot-Math.round(PS.total);}
+    var gi=SCORE_GROUPS.indexOf(g), glo=gi>0?SCORE_GROUPS[gi-1].to:0, grng=g.to>=999?glo+' 歲以上':glo===0?g.to+' 歲以下':glo+'–'+(g.to-1)+' 歲';
+    var where=S.csrc==="own"?'本中心 '+grp:esc(g.n)+'組（'+grng+'）';
+    gauge='<div class="hg csbadge"><h3>綜合分數</h3>'+gaugeSVG(tot,tone)+'<div class="hgs"><span class="tag '+tone+'">'+S.stage+'</span></div>'+
+      '<p class="hgt">在'+where+'屬於「'+S.stage+'」'+(diff==null?'':diff>=3?'，高於同齡平均水準 '+diff+' 分':diff<=-3?'，低於同齡平均水準 '+(-diff)+' 分':'，與同齡平均水準相當')+'。'+
+      (P.p!=null&&(pro||P.p>=10)?'贏過本中心'+grp+'的 '+P.p+'%（'+P.n+' 人）。':'')+'</p>'+
+      ((dl!=null||S.n<SCORE_DOM.length)?'<p class="hgd">'+(dl!=null?'<span class="csdelta '+(dl>0?"up":dl<0?"down":"")+'">'+(dl===0?'與 '+tag+' 持平':'較 '+tag+' '+(dl>0?'+':'')+dl+' 分')+'</span>':'')+(S.n<SCORE_DOM.length?'<span>依 '+S.n+'／'+SCORE_DOM.length+' 個面向計算</span>':'')+'</p>':'')+'</div>';
+    var RG=[["great","優秀",'≥ '+cut[0]],["good","良好",cut[1]+'–'+(cut[0]-1)],["mid","一般",cut[2]+'–'+(cut[1]-1)],["warn","待加強",cut[3]+'–'+(cut[2]-1)],["risk","需改善",'&lt; '+cut[3]]];
+    var avgIdx=-1; if(avg!=null){avgIdx=avg>=cut[0]?0:avg>=cut[1]?1:avg>=cut[2]?2:avg>=cut[3]?3:4;}
+    ranges='<div class="hr"><h3>分數區間說明<small>'+(S.csrc==="own"?'本中心'+grp:esc(g.n)+'組')+'門檻</small></h3><ul>'+RG.map(function(r,i){var me=r[0]===tone;
+      return '<li class="'+r[0]+(me?' me':'')+'"><span class="rr">'+r[2]+'</span><span class="rn">'+r[1]+'</span><span class="rm">'+(me?'<b>◀ 本次 '+tot+' 分</b>':'')+(i===avgIdx?'<small>同齡平均 '+avg+'</small>':'')+'</span></li>';}).join("")+'</ul></div>';
+  }
+  function li(x,ok){return '<li class="'+(ok?'ok':'no')+'"><i aria-hidden="true">'+(ok?'✓':'!')+'</i><span>'+esc(x.n)+'<b>'+esc(x.v)+'</b></span></li>';}
+  var keys='<div class="hk"><h3>本次重點</h3>'+
+    (good.length?'<h4>表現較好</h4><ul>'+good.slice(0,3).map(function(x){return li(x,true);}).join("")+'</ul>':'')+
+    (work.length?'<h4>需要留意</h4><ul>'+work.slice(0,3).map(function(x){return li(x,false);}).join("")+'</ul>':(good.length?'<h4>需要留意</h4><p class="none">本次沒有明顯需要改善的項目。</p>':''))+
+    (!good.length&&!work.length?'<p class="none">—</p>':'')+'</div>';
+  if(!S) gauge='<div class="hg hn"><h3>綜合分數</h3><p>本次只有 '+SCORE_DOM.filter(function(D){return D.ax.some(function(k){return c.av&&c.av[k];});}).length+' 個面向有資料，至少需要 '+SCORE_MIN_DOM+' 個面向（身體組成、肌力、爆發力、平衡、體態）才計算綜合分數。</p></div>';
+  h+='<div class="hero'+(S?'':' nos')+'">'+gauge+ranges+keys+'</div>';
+  h+='<p class="overall">'+overall+'</p>';
+  /* 各面向分數（綜合分數的組成，與專業版明細同一組數字） */
+  if(S) h+='<div class="doms">'+SCORE_DOM.map(function(D){var v=S.dom[D.k];
+    if(v==null) return '<div class="dom off"><span class="dn">'+D.n+'</span><b>—</b><small>'+(S.dom[D.k+"_noref"]?'尚無同齡參考':'本次未檢測')+'</small></div>';
+    return '<div class="dom"><span class="dn">'+D.n+'</span><b>'+Math.round(v)+'<small>/100</small></b><span class="db"><i style="width:'+Math.max(2,Math.min(100,v))+'%;background:'+TONE_VAR[scoreTone(v)]+'"></i></span></div>';}).join("")+'</div>';
+  return h;
+}
 function mergedHTML(c){
   var d=c.d, av=c.av, pav=c.pav, pt=c.pt, cd=derive(d), pd=pt?derive(pt):null, tag=pt?baseTag(pt,d.date):"", pro=reportMode==="pro";
   var good=[], work=[], cards="";
@@ -2419,13 +2812,15 @@ function mergedHTML(c){
     else if(a.k==="mass"&&x.awgs) st=["肌肉正常","good"];
     if(a.k==="grip"&&c.flags.lowGrip) st=tn==="risk"?st:["低於篩檢門檻","warn"];
     if(a.k==="fat"&&fsc){st=[zz.label,zz.tone==="great"?"good":zz.tone]; if(d.age>=18&&x.v>=(d.sex==="M"?25:30)) st=["達肥胖標準","risk"];}
-    var vtxt=(a.k==="bal"?"相差 ":"")+fmt(x.v,x.dp)+(x.unit==="%"?"%":" "+x.unit);
+    var vtxt=(a.k==="mcore"||a.k==="mbal"||a.k==="post")?"失衡指數 "+fmt(x.v,0)+"（"+zz.label+"）":(a.k==="bal"?"相差 ":"")+fmt(x.v,x.dp)+(x.unit==="%"?"%":" "+x.unit);
     if(a.k==="post"&&motiItems(curMoti).some(function(q){return q.sev===2;})&&st[1]==="good") st=[st[0],"mid"];
-    if(st[1]==="good") good.push({n:meta.n,v:vtxt,z:x.z}); if(st[1]==="warn"||st[1]==="risk") work.push({n:meta.n,v:vtxt,z:x.z});
+    st=axStatusFix(a.k,x,d,c.flags,st);
+    var smmSkip=a.k==="smm"&&(c.flags.lowMass||st[0]==="總量偏少"); /* 肌肉量已由 SMI 呈現，不重複列入摘要 */
+    if(st[1]==="good"&&!smmSkip) good.push({n:meta.n,v:vtxt,z:x.z}); if((st[1]==="warn"||st[1]==="risk")&&!smmSkip) work.push({n:meta.n,v:vtxt,z:x.z});
     if(a.k==="post"||a.k==="visc"||a.k==="bmi") return;
     cards+='<div class="ccard '+st[1]+'"><h3>'+meta.n+'<span class="chip '+(st[0]===zz.label?zz.tone:st[1])+'">'+st[0]+'</span></h3><div class="cnum">'+(a.k==="bal"?"相差 ":"")+fmt(x.v,x.dp)+'<small>'+x.unit+(a.k==="smm"?'・'+f1(x.pct)+'%':'')+'</small></div>'+
       ruler(sc,rx,ravg)+'<p class="cref">'+(a.k==="mcore"?"Moti：0–33 維持、34–66 警惕、67 以上危險":a.k==="mbal"?"Moti：0–30 維持、31–60 警惕、61 以上危險":a.k==="smm"?"佔體重 "+f1(x.pct)+"%（理想 "+x.pl+"–"+x.ph+"%）；一般 "+(d.sex==="M"?"29–33":"20–24")+" kg，規律運動 "+(d.sex==="M"?"35":"26")+" kg 以上":a.k==="post"?"Moti Physio：0–33 維持、34–66 警惕、67 以上危險":a.k==="visc"?(x.unit==="cm²"?"InBody 建議低於 100 cm²":"InBody 建議 9 級以下，10 級以上偏高"):a.k==="bmi"?"國健署：18.5–24 正常，24–27 過重，27 以上肥胖":a.k==="bal"?"一般成人 5–10%，10% 內理想":a.k==="mass"&&x.awgs?(d.sex==="M"?"男性":"女性")+" "+x.awgs.toFixed(1)+" kg/m² 以上為正常，以下為低肌肉症":a.k==="fat"&&d.age>=18?"標準 "+(d.sex==="M"?"17–23%":"20–27%")+"，≥"+(d.sex==="M"?25:30)+"% 為肥胖（國健署）":a.k==="fat"?"同齡參考 "+fmt(x.avg,1)+"%（"+nSrc("fat",c.d.sex,c.b)+"）":"同齡參考 "+fmt(x.avg,x.dp)+(x.unit==="%"?"%":" "+x.unit))+'</p>'+
-      '<p class="cv">'+esc(a.k==="mcore"||a.k==="mbal"?extInterp(a.k==="mcore"?"core":"bal",zz.label):a.k==="smm"?smmInterp(zz.label,x,d):a.k==="post"?postInterp(curMoti,zz.label):a.k==="visc"?(zz.tone==="good"?"內臟脂肪在建議範圍內。":"內臟脂肪"+zz.label+"，和血糖、血脂、血壓問題相關，建議搭配有氧運動與飲食調整。"):a.k==="bmi"?(zz.label==="正常"?"BMI 在正常範圍。":"BMI "+zz.label+"，請搭配體脂肪率一起判讀。"):a.k==="fat"&&fsc?fatInterp(zz.label,x.v,d):axInterp(a.k,st[1]==="good"?"good":st[1]==="mid"?"mid":"low",x,c))+'</p></div>';
+      '<p class="cv">'+esc(a.k==="mcore"||a.k==="mbal"?extInterp(a.k==="mcore"?"core":"bal",zz.label):a.k==="smm"?smmInterp(zz.label,x,d,c.flags.lowMass):a.k==="post"?postInterp(curMoti,zz.label):a.k==="visc"?(zz.tone==="good"?"內臟脂肪在建議範圍內。":"內臟脂肪"+zz.label+"，和血糖、血脂、血壓問題相關，建議搭配有氧運動與飲食調整。"):a.k==="bmi"?(zz.label==="正常"?"BMI 在正常範圍。":"BMI "+zz.label+"，請搭配體脂肪率一起判讀。"):a.k==="fat"&&fsc?fatInterp(zz.label,x.v,d):axInterp(a.k,st[1]==="good"?"good":st[1]==="mid"?"mid":"low",x,c))+'</p></div>';
   });
   if(av.__noref) Object.keys(av.__noref).forEach(function(k){var x=av.__noref[k], meta=C_AX[k]; if(!meta) return;
     var cut=awgsCut(k,d.sex,d.age), val=x.v, chip=["參考值建立中","mid"], cref="同齡參考值建立中", cv="目前請與自己的歷次結果比較。";
@@ -2452,20 +2847,12 @@ function mergedHTML(c){
   var overall=(work.length?"整體功能以"+work.slice(0,2).map(function(w){return w.n;}).join("、")+"為主要改善重點":"各項已檢測指標大致在同齡參考範圍內")+
     (must.length?"；另有篩檢提醒，建議進一步評估":"")+(pd?(nUp?"。較"+(tag||"上次")+"有 "+nUp+" 項超過測量誤差的改善":"。較"+(tag||"上次")+"大致持平"):"")+"。";
   // 頁首
-  var html='<div class="rbrand"><span class="rl">曼齡診所</span><span>個人化健康與運動功能評估報告</span></div>';
-  html+='<header class="head"><h2 class="who">'+esc(c.name)+'</h2><div class="meta">'+(d.date?'檢測日期 '+esc(d.date)+'｜':'')+c.sexTxt+' '+d.age+' 歲'+(selected&&selected.cat==="ath"?'｜運動員'+(selected.sport?'（'+esc(selected.sport)+'）':''):'')+'｜與 '+BAND_LABEL[c.b]+c.sexTxt+(curPop==="ath"&&usedAth?'運動員':'')+'比較'+(curPop==="ath"&&!usedAth?'（尚無運動員參考值，暫以一般同齡比較）':curPop==="ath"&&usedGen?'（部分項目暫以一般同齡比較）':'')+'</div>'+scoreHTML(c,pro)+'</header>';
-  html+=scoreNormHTML(c,pro);
+  var next0=""; if(d.date){var t0=new Date(d.date+"T00:00:00"); t0.setDate(t0.getDate()+90); next0=t0.getFullYear()+"-"+String(t0.getMonth()+1).padStart(2,"0")+"-"+String(t0.getDate()).padStart(2,"0");}
+  var html=rptHeadHTML(c,pro,good,work,overall,next0);
   if(pro) html+=scoreDetailHTML(c);
-  // 1 摘要
-  function li(x){return '<li>'+esc(x.n)+'<b>'+esc(x.v)+'</b></li>';}
-  var gBox='<div class="sbox good"><h4>表現較好</h4>'+(good.length?'<ul class="kv'+(work.length?'':' cols')+'">'+good.slice(0,3).map(li).join("")+'</ul>':'<p class="none">—</p>')+'</div>';
-  var wBox='<div class="sbox warn"><h4>需要留意</h4>'+(work.length?'<ul class="kv'+(good.length?'':' cols')+'">'+work.slice(0,3).map(li).join("")+'</ul>':'<p class="none">無</p>')+'</div>';
-  html+='<section class="block">'+secH(1,"本次檢測摘要")+'<div class="sumgrid '+(good.length&&work.length?'two':'one')+'">'+
-    (good.length?gBox:'')+(work.length?wBox:'')+(!good.length&&!work.length?gBox:'')+'</div>'+
-    '<p class="overall">'+overall+'</p></section>';
   // 2 身體能力評估
   var rsvg=radarSVG(av,pav);
-  html+='<section class="block">'+secH(2,"身體能力評估")+(rsvg?'<div class="overview ov2"><div class="ovr">'+rsvg+'</div><div class="ovt"><h4>怎麼看這張圖</h4><p>每一項都是<b>越往外越好</b>。</p><p>虛線是標準線，落在虛線<b>外側</b>就是達標。體脂肪率、左右差異是越低越好，圖上已經反過來畫，數值越低越往外。</p><p>橘色為理想目標，藍色面積越接近橘線越好。</p>'+
+  html+='<section class="block">'+secH(1,"身體能力評估")+(rsvg?'<div class="overview ov2"><div class="ovr">'+rsvg+'</div><div class="ovt"><h4>怎麼看這張圖</h4><p>每一項都是<b>越往外越好</b>。</p><p>虛線是標準線，落在虛線<b>外側</b>就是達標。體脂肪率、左右差異是越低越好，圖上已經反過來畫，數值越低越往外。</p><p>橘色為理想目標，綠色面積越接近橘線越好。</p>'+
     '<div class="legend"><span><i class="lg-cur"></i>本次</span><span><i class="lg-avg"></i>標準線</span><span><i class="lg-tg"></i>理想目標</span>'+(pav?'<span><i class="lg-prev"></i>'+esc(tag||"基準")+'</span>':'')+'</div></div></div>':'')+
     '<div class="ccards"'+(rsvg?' style="margin-top:14px"':'')+'>'+cards+'</div>';
   if(pro){
@@ -2473,14 +2860,16 @@ function mergedHTML(c){
     CMP.forEach(function(m){
       var B=cd[m.k]; if(B==null) return;
       var unit=m.k==="visc"?vUnit(cd.vtype):m.unit, R=rateOf(m.k,cd,av,c.flags), ax=Object.keys(AX_CMP).find(function(q){return AX_CMP[q]===m.k;}), avgv=ax&&av[ax]?av[ax].avg:null;
-      rows+='<tr><td>'+m.label+(unit?' <small>'+unit+'</small>':'')+'</td><td><b>'+fmt(B,m.dp)+'</b></td><td>'+(m.k==="fat"&&d.age>=18?'標準 '+(d.sex==="M"?'17–23':'20–27'):avgv!=null?fmt(avgv,m.dp):'—')+'</td><td>'+(R?'<span class="jd '+(R[1]==="great"?"good":R[1])+'">'+R[0]+'</span>':'—')+'</td></tr>';
+      var refT=m.k==="fat"&&d.age>=18?'標準 '+(d.sex==="M"?'17–23':'20–27'):m.k==="visc"?(cd.vtype==="area"?'標準 &lt;100':'標準 &lt;10'):m.k==="motiRisk"||m.k==="coreIdx"?'維持 ≤33':m.k==="balIdx"?'維持 ≤30':m.k==="smm"?'一般 '+(d.sex==="M"?'29–33':'20–24'):m.k==="hgs"&&cd.hgsType==="sum"&&avgv!=null?'雙手 '+fmt(avgv,m.dp):avgv!=null?fmt(avgv,m.dp):'—';
+      var lab=m.label+(m.k==="hgs"&&cd.hgsType==="sum"?'（雙手合計）':m.k==="hgs"?'（單手最大）':'');
+      rows+='<tr><td>'+lab+(unit?' <small>'+unit+'</small>':'')+'</td><td><b>'+fmt(B,m.dp)+'</b></td><td>'+refT+'</td><td>'+(R?'<span class="jd '+(R[1]==="great"?"good":R[1])+'">'+R[0]+'</span>':'—')+'</td></tr>';
     });
-    html+='<h3 class="sub3">完整數據</h3><div class="tcard"><table class="cmp"><tr><th>項目</th><th>本次</th><th>同齡參考*</th><th>評級</th></tr>'+rows+'</table></div>';
+    html+='<h3 class="sub3">完整數據</h3><div class="tcard"><table class="cmp"><tr><th>項目</th><th>本次</th><th>參考值*</th><th>評級</th></tr>'+rows+'</table></div>';
     if(c.cards.str||c.cards.body||c.cards.grip||c.jumpCards) html+='<h3 class="sub3">判讀依據</h3>'+c.cards.str+c.cards.body+c.cards.grip+c.jumpCards;
   }
   html+='</section>';
-  MOTI_APPX=""; html+=motiHTML(curMoti,pt?pt.moti:null,pt?pt.date:"",c.flags.weak,!pro);
-  var secN=3; if(comboPre){html+=comboPre.replace("%%N%%",secN); secN++;}
+  MOTI_APPX=""; var mh=motiHTML(curMoti,pt?pt.moti:null,pt?pt.date:"",c.flags.weak,!pro);
+  var secN=2; if(mh&&mh.indexOf('<h2>Moti 體態與功能分析</h2>')>=0){mh=mh.replace('<h2>Moti 體態與功能分析</h2>',secH(2,"Moti 體態與功能分析")); secN=3;} html+=mh; if(comboPre){html+=comboPre.replace("%%N%%",secN); secN++;}
   // 3 歷次比較
   if(pt){
     var cands=baseCandidates(d.date), first=cands[0], fd=pro&&first&&first!==pt?derive(first):null, crow="";
@@ -2502,20 +2891,23 @@ function mergedHTML(c){
   }
   // 4 專業評估與改善方向
   var n4=secN;
+  if(pro){
+    /* 專業版：一份清單列出全部判讀，依優先順序排列，附改善方向（不再分兩段重複） */
+    var rk=function(i){return must.indexOf(i)>=0?0:i.tone==="risk"?1:i.tone==="warn"?2:3;};
+    var all=c.issues.slice().sort(function(a,b){return rk(a)-rk(b);});
+    html+='<section class="block">'+secH(n4,"專業評估與改善方向")+(all.length?'<ul class="clist">'+all.map(function(i){var ka=keyOf(ISSUE_ADV,i.title), isMust=must.indexOf(i)>=0;
+      return '<li class="citem '+(i.tone==="risk"?"risk":i.tone==="warn"?"warn":"good")+'"><h3>'+esc(i.title)+(isMust?'<span class="chip risk">需進一步評估</span>':'')+'</h3><p>'+i.text+'</p>'+(ka?'<p class="adv">改善方向：'+esc(ISSUE_ADV[ka])+'</p>':'')+'</li>';}).join("")+'</ul>':
+      '<ul class="clist"><li class="citem good"><h3>目前沒有明顯異常</h3><p class="adv">改善方向：維持每週 2–3 次規律訓練，3 個月後追蹤。</p></li></ul>')+
+      '<p class="hint" style="margin:10px 0 0">訓練優先順序：'+esc(c.priorities.join(" › "))+'</p>';
+  } else
   html+='<section class="block">'+secH(n4,"專業評估與改善方向")+
     (top.length?'<ul class="clist">'+top.map(function(i){var ks=keyOf(c.short,i.title), ka=keyOf(ISSUE_ADV,i.title), isMust=must.indexOf(i)>=0;
       return '<li class="citem '+(i.tone==="risk"?"risk":"warn")+'"><h3>'+esc(i.title.replace(/（.*）$/,""))+(isMust?'<span class="chip risk">需進一步評估</span>':'')+'</h3><p>'+esc(ks?c.short[ks]:"")+'</p>'+(ka?'<p class="adv">改善方向：'+esc(ISSUE_ADV[ka])+'</p>':'')+'</li>';}).join("")+'</ul>':
       '<ul class="clist"><li class="citem good"><h3>目前沒有明顯異常</h3><p class="adv">改善方向：維持每週 2–3 次規律訓練，3 個月後追蹤。</p></li></ul>');
-  if(pro){
-    html+='<h3 class="sub3">完整判讀</h3><ul class="issues">'+c.issues.map(function(i){return '<li class="issue '+i.tone+'"><h3>'+i.title+'</h3><p>'+i.text+'</p></li>';}).join("")+'</ul>';
-    if(c.mo.length) html+='<h3 class="sub3">姿勢訓練方向</h3><ul class="issues">'+c.mo.map(function(x){return '<li class="issue '+(x.sev===2?"risk":"warn")+'"><h3>'+esc(x.name)+'（'+x.lvl+'）</h3><p>'+x.p.plan+'</p></li>';}).join("")+'</ul>';
-    html+='<p class="hint" style="margin:10px 0 0">訓練優先順序：'+esc(c.priorities.join(" › "))+'</p>';
-  }
   html+='</section>';
   var next=""; if(d.date){var t=new Date(d.date+"T00:00:00"); t.setDate(t.getDate()+90); next=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
-  if(pro) html+=scoreDetailHTML(c);
+  html+='<p class="foot">'+(next?'建議下次檢測：'+next+' 前後。':'')+'本報告為運動功能篩檢與訓練規劃參考，不能取代醫療診斷。SMI 男性 7.0、女性 5.7 kg/m² 以上為肌肉正常，以下為低肌肉症；骨骼肌重佔體重理想比例男性 43–50%、女性 35–40%；握力篩檢依 AWGS 2025（50 歲以上）；成人體脂肪依衛福部國健署標準（男 ≥25%、女 ≥30% 為肥胖）。</p>';
   if(MOTI_APPX) html+='<section class="block appx"><h2>附錄：Moti 體態照片</h2><p class="sub">對照前面 Moti 體態分析的角度表格，看實際的姿勢</p>'+MOTI_APPX+'</section>';
-  html+='<p class="foot">'+(next?'建議下次檢測：'+next+' 前後。':'')+'本報告為運動功能篩檢與訓練規劃參考，不能取代醫療診斷。SMI 男性 7.0、女性 5.7 kg/m² 以上為肌肉正常，以下為低肌肉症；骨骼肌重佔體重理想比例男性 43–50%、女性 35–40%；握力篩檢依 AWGS 2025（50 歲以上）；成人體脂肪依衛福部國健署標準（男 ≥25%、女 ≥30% 為肥胖）；IMTP 等沒有正式常模的項目，以本中心累積的資料建立參考值，尚未建立前只比較個人變化。</p>';
   return html;
 }
 
@@ -2671,10 +3063,11 @@ function renderMembers(){
   var list=filteredMembers();
   $("dataTools").hidden=!db;
   $("mlist").innerHTML=list.map(function(m){var age=memberAge(m), nd=m.lastTest?daysSince(m.lastTest):null, due=m.lastTest&&nd>90, id=esc(m.id);
-    return '<tr data-member="'+id+'"'+(due?' class="due-row"':'')+'><td><button type="button" class="nm2" data-member="'+id+'">'+esc(m.name)+'</button><span class="sub2">'+(m.cat==="ath"?'<span class="athtag">運動員'+(m.sport?'・'+esc(m.sport):'')+'</span>':'')+esc(m.group||"未分組")+(m.phone?'，'+esc(m.phone):'')+'</span></td>'+
-      '<td>'+sexWord(m.sex)+'</td><td>'+(age!=null?age+' 歲':'—')+'</td><td class="lt">'+(m.lastTest?'<b>'+esc(m.lastTest)+'</b><small>'+(nd<=0?'今天':nd+' 天前')+'</small>':'—')+'</td><td>'+(m.testCount||0)+' 次</td><td>'+dueBadge(m)+'</td>'+
+    return '<tr data-member="'+id+'"'+(due?' class="due-row"':'')+'><td><button type="button" class="nm2" data-member="'+id+'">'+esc(m.name)+'</button><span class="sub2">'+(m.cat==="ath"?'<span class="athtag">運動員'+(m.sport?'・'+esc(m.sport):'')+'</span>':'')+esc(m.group||"未分組")+'</span></td>'+
+      '<td>'+sexWord(m.sex)+'</td><td class="num">'+(age!=null?age+' 歲':'—')+'</td><td class="num">'+(m.phone?esc(m.phone):'—')+'</td><td class="lt">'+(m.lastTest?'<b>'+esc(m.lastTest)+'</b><small>'+(nd<=0?'今天':nd+' 天前')+'</small>':'—')+'</td><td class="num">'+(m.testCount||0)+' 次</td><td>'+(m.lastTest?scoreCell(m.id):'<span class="nodata">—</span>')+'</td><td>'+dueBadge(m)+'</td>'+
       '<td><div class="racts"><button type="button" class="btn sm primary" data-act="startTest" data-mid="'+id+'">開始檢測</button>'+(m.testCount?'<button type="button" class="btn sm" data-act="viewReport" data-mid="'+id+'">看報告</button>':'')+'</div></td></tr>';}).join("");
   $("btnCsvAll").hidden=!db||!list.length;
+  var mf=$("mFoot"); if(mf) mf.textContent=db&&members.length?"顯示 "+list.length+" 位，共 "+members.length+" 位會員":"";
   $("qAdd").hidden=!db; renderGList();
   if(page==="home") renderHome(); if(page==="groups") renderGroups();
   var note=$("dbNote");
@@ -2705,18 +3098,99 @@ function dueBadge(m){
   var n=daysSince(m.lastTest);
   return n>90?'<span class="due">該回測（'+n+' 天）</span>':'<span class="due ok">追蹤中</span>';
 }
+
+/* ---------- 首頁／會員列表用的統計（只讀取既有紀錄，用既有公式算最近一次的綜合分數，不改任何資料） ---------- */
+var HOME={ready:false,sc:{},items:{},use:{},n30:0};
+var TEST_ITEMS=[
+  {k:"inbody",n:"InBody",f:["fat","smi","smm","visceral","asm","legR","legL"]},
+  {k:"grip",n:"握力",f:["hgs","gripR","gripL"]},
+  {k:"imtp",n:"IMTP",f:["pf"]},
+  {k:"cmj",n:"CMJ",f:["cmjH","cmjPow","cmjRsi"]},
+  {k:"sj",n:"SJ",f:["sjH"]},
+  {k:"bal",n:"平衡",f:["balL","balR","balEC"]},
+  {k:"moti",n:"Moti",f:["motiRisk"]}
+];
+function hasV(x){return x!=null&&x!==""&&!(typeof x==="number"&&isNaN(x));}
+function itemsOf(t){return TEST_ITEMS.filter(function(it){
+  if(it.k==="moti"&&t.moti&&typeof t.moti==="object"&&Object.keys(t.moti).some(function(q){var o=t.moti[q]; return o&&(Array.isArray(o)?o.length:typeof o==="object"?Object.keys(o).length:hasV(o));})) return true;
+  return it.f.some(function(f){return hasV(t[f]);});});}
+function homeCollect(mb,ts,HC){
+  if(!ts.length) return;
+  var lim=new Date(); lim.setDate(lim.getDate()-30); var l30=lim.getFullYear()+"-"+String(lim.getMonth()+1).padStart(2,"0")+"-"+String(lim.getDate()).padStart(2,"0");
+  ts.forEach(function(t){if(t.date>=l30){HC.n30++; itemsOf(t).forEach(function(it){HC.use[it.k]=(HC.use[it.k]||0)+1;});}});
+  HC.last[mb.id]={t:ts[ts.length-1],sex:mb.sex,mb:mb};
+}
+function latestScore(L){
+  try{
+    var t=L.t, mb=L.mb, age=t.age!=null&&t.age!==""?+t.age:memberAge(mb,t.date); if(age==null||isNaN(age)) return null;
+    var bb=band(age), av=axisValues(t,L.sex,age); if(!av) return null;
+    var fl={}; if(age>=18&&av.mass&&av.mass.v!=null&&av.mass.v<(L.sex==="M"?7.0:5.7)) fl.lowMass=true;
+    var d={}; for(var q in t) d[q]=t[q]; d.sex=L.sex; d.age=age;
+    var S=calcScore(av,d,bb,fl,hasV(t.balL)?+t.balL:null,hasV(t.balR)?+t.balR:null);
+    return S?{v:Math.round(S.total),stage:S.stage,tone:["risk","warn","mid","good","great"][4-S.si],date:t.date}:null;
+  }catch(e){return null;}
+}
+function homeFinish(HC){
+  var sc={}, items={};
+  Object.keys(HC.last).forEach(function(id){var L=HC.last[id]; items[id]=itemsOf(L.t).map(function(it){return it.n;}); var r=latestScore(L); if(r) sc[id]=r;});
+  HOME={ready:true,sc:sc,items:items,use:HC.use,n30:HC.n30};
+  if(page==="home"||page==="members") renderMembers();
+}
+function scoreCell(id){var r=HOME.sc[id]; if(!r) return HOME.ready?'<span class="nodata">—</span>':'<span class="nodata">…</span>';
+  return '<span class="scv"><b>'+r.v+'</b><span class="tag '+r.tone+'">'+esc(r.stage)+'</span></span>';}
+var SVG_I={
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-5.6 6.5-5.6s5.7 1.8 6.5 5.6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6c2 .6 3.2 2.4 3.6 5.4"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
+};
+var STAGE_ORDER=[["great","優秀","var(--great)"],["good","良好","var(--good)"],["mid","一般","var(--mid)"],["warn","待加強","var(--warn)"],["risk","需改善","var(--risk)"]];
+function donutSVG(parts,total){
+  var r=70, C=2*Math.PI*r, off=0, g='<circle cx="90" cy="90" r="'+r+'" fill="none" stroke="var(--sunken)" stroke-width="22"/>';
+  parts.forEach(function(p){if(!p.n) return; var len=p.n/total*C; g+='<circle cx="90" cy="90" r="'+r+'" fill="none" stroke="'+p.c+'" stroke-width="22" stroke-dasharray="'+Math.max(0,len-2).toFixed(2)+' '+(C-Math.max(0,len-2)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 90 90)"/>'; off+=len;});
+  return '<svg viewBox="0 0 180 180" role="img" aria-label="綜合分數分布，共 '+total+' 位">'+g+'<text x="90" y="84" text-anchor="middle" font-size="13" fill="var(--muted)" '+SVG_FONT+'>有分數</text><text x="90" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)" '+SVG_FONT+'>'+total+'</text></svg>';
+}
 function renderHome(){
   var box=$("homeBody"); if(!box) return;
+  var act=$("homeAct"), td=today();
+  if(act) act.innerHTML='<span class="pdate">'+SVG_I.cal+esc(td.replace(/-/g,"/"))+'</span><button type="button" class="btn" data-page="test">快速試算</button><button type="button" class="btn" data-page="members">選擇會員開始檢測</button><button type="button" class="btn primary" data-act="newMember">＋ 新增會員</button>';
   if(!db){box.innerHTML='<div class="card">'+esc($("dbNote").textContent||"讀取中…")+'</div>';return;}
-  var total=members.length, recent=0, due=[], never=0, nTests=members.reduce(function(a,m){return a+(m.testCount||0);},0);
-  members.forEach(function(m){var n=daysSince(m.lastTest); if(!m.lastTest) never++; else if(n<=30) recent++; if(m.lastTest&&n>90) due.push(m);});
+  var total=members.length, recent=0, due=[], never=0, nTests=members.reduce(function(a,m){return a+(m.testCount||0);},0), bk=[0,0,0,0];
+  members.forEach(function(m){var n=daysSince(m.lastTest); if(!m.lastTest) never++; else {if(n<=30) recent++; bk[n<=30?0:n<=60?1:n<=90?2:3]++;} if(m.lastTest&&n>90) due.push(m);});
   due.sort(function(a,b){return a.lastTest.localeCompare(b.lastTest);});
   var latest=members.filter(function(m){return m.lastTest;}).sort(function(a,b){return b.lastTest.localeCompare(a.lastTest);}).slice(0,8);
-  function row(m,right){return '<li><button type="button" data-member="'+esc(m.id)+'"><span><b>'+esc(m.name)+'</b>'+(m.group?'<span class="gtag">'+esc(m.group)+'</span>':'')+'</span><span class="r2">'+right+'</span></button></li>';}
-  box.innerHTML='<div class="qa"><button type="button" class="btn primary" data-act="newMember">＋ 新增會員</button><button type="button" class="btn" data-page="members">選擇會員開始檢測</button><button type="button" class="btn" data-page="test">快速試算</button></div>'+
-    '<div class="stats"><div class="stat"><b>'+total+'</b><span>會員總人數</span></div><div class="stat"><b>'+nTests+'</b><span>累積檢測次數</span></div><div class="stat'+(due.length?' warn':'')+'"><b>'+due.length+'</b><span>待複測會員（超過 90 天）</span></div><div class="stat"><b>'+recent+'</b><span>近 30 天有檢測</span></div></div>'+
-    '<div class="hgrid"><div class="card"><h2 class="ch">待複測會員</h2>'+(due.length?'<ul class="rowlist">'+due.slice(0,10).map(function(m){return row(m,"上次 "+m.lastTest+"，"+daysSince(m.lastTest)+" 天前");}).join("")+'</ul>':'<p class="hint">目前沒有超過 90 天未回測的會員。</p>')+'</div>'+
-    '<div class="card"><h2 class="ch">最近檢測</h2>'+(latest.length?'<ul class="rowlist">'+latest.map(function(m){return row(m,m.lastTest+"，共 "+(m.testCount||0)+" 次");}).join("")+'</ul>':'<p class="hint">還沒有檢測紀錄。</p>')+'</div></div>';
+  function kpi(ic,lbl,val,unit,sub,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><span class="ki">'+ic+'</span><div><div class="kl">'+lbl+'</div><div class="kv">'+val+'<small>'+unit+'</small></div><div class="ks">'+sub+'</div></div></div>';}
+  var h='<div class="kpis">'+
+    kpi(SVG_I.users,"會員總人數",total,"人",never?"其中 "+never+" 位尚未檢測":"全部都已檢測過")+
+    kpi(SVG_I.pulse,"近 30 天有檢測",recent,"人",total?"佔會員 "+Math.round(recent/total*100)+"%":"—")+
+    kpi(SVG_I.bell,"待複測會員",due.length,"人","超過 90 天未回測",due.length?"warn":"")+
+    kpi(SVG_I.list,"累積檢測次數",nTests,"次",total?"平均每人 "+(Math.round(nTests/total*10)/10)+" 次":"—")+'</div>';
+  /* 綜合分數分布 */
+  var ids=Object.keys(HOME.sc), cnt={}; ids.forEach(function(id){if(members.some(function(m){return m.id===id;})){var tn=HOME.sc[id].tone; cnt[tn]=(cnt[tn]||0)+1;}});
+  var nsc=STAGE_ORDER.reduce(function(a,o){return a+(cnt[o[0]]||0);},0);
+  var dist=!HOME.ready?'<p class="dempty">計算中…</p>':!nsc?'<p class="dempty">還沒有足夠的檢測資料可以算綜合分數（至少需要兩個面向）。</p>':
+    '<div class="donut">'+donutSVG(STAGE_ORDER.map(function(o){return {n:cnt[o[0]]||0,c:o[2]};}),nsc)+'<ul class="dleg">'+STAGE_ORDER.map(function(o){var n=cnt[o[0]]||0;
+      return '<li><i style="background:'+o[2]+'"></i><span>'+o[1]+'</span><b>'+n+' 人</b><span class="pc">'+Math.round(n/nsc*100)+'%</span></li>';}).join("")+'</ul></div>'+
+    '<p class="dnote">以每位會員最近一次檢測計算；等級依各自的年齡組門檻判定。'+(total-nsc>0?'另有 '+(total-nsc)+' 位尚未檢測或資料不足。':'')+'</p>';
+  /* 複測時程 */
+  var mx=Math.max(1,Math.max.apply(null,bk)), BC=["var(--accent-2)","#9CCFC9","#F6C98A","var(--warn)"], BL=[["30 天內","近期已測"],["31–60 天",""],["61–90 天","即將到期"],["超過 90 天","該回測"]];
+  var bars='<div class="bars" role="img" aria-label="距上次檢測天數：'+BL.map(function(x,i){return x[0]+' '+bk[i]+' 人';}).join("、")+'">'+bk.map(function(n,i){return '<div class="bc"><b>'+n+'</b><i style="height:'+Math.round(n/mx*120)+'px;background:'+BC[i]+'"></i></div>';}).join("")+'</div>'+
+    '<div class="blbl">'+BL.map(function(x){return '<span><b>'+x[0]+'</b>'+x[1]+'</span>';}).join("")+'</div>';
+  var dueList=due.length?'<table class="dtbl" style="min-width:0;margin-top:14px"><tr><th>待複測會員</th><th>上次檢測</th><th>已過</th></tr>'+due.slice(0,10).map(function(m){return '<tr><td><button type="button" class="nmb" data-member="'+esc(m.id)+'">'+esc(m.name)+'</button>'+(m.group?'<span class="gtag">'+esc(m.group)+'</span>':'')+'</td><td>'+esc(m.lastTest)+'</td><td><span class="due">'+daysSince(m.lastTest)+' 天</span></td></tr>';}).join("")+'</table>'+(due.length>10?'<p class="dnote">還有 '+(due.length-10)+' 位，到「會員」頁查看。</p>':''):'<p class="dnote">目前沒有超過 90 天未回測的會員。</p>';
+  h+='<div class="dgrid">'+
+    '<section class="dcard c7"><div class="dhead"><h2>綜合分數分布</h2><span>各等級人數</span></div>'+dist+'</section>'+
+    '<section class="dcard c5"><div class="dhead"><h2>複測時程</h2><span>距上次檢測天數</span></div>'+(total-never?bars:'<p class="dempty">還沒有檢測紀錄。</p>')+dueList+'</section>';
+  /* 近期檢測紀錄 */
+  h+='<section class="dcard c7"><div class="dhead"><h2>最近檢測</h2><button type="button" class="lnk" data-page="members">全部會員</button></div>'+(latest.length?
+    '<div class="ttable" style="border:0"><table class="dtbl"><tr><th>姓名</th><th>檢測日期</th><th>檢測項目</th><th>綜合分數</th><th>狀態</th></tr>'+latest.map(function(m){var it=HOME.items[m.id];
+      return '<tr><td><button type="button" class="nmb" data-member="'+esc(m.id)+'">'+esc(m.name)+'</button>'+(m.group?'<span class="gtag">'+esc(m.group)+'</span>':'')+'</td><td>'+esc(m.lastTest)+'<div class="itm">共 '+(m.testCount||0)+' 次</div></td><td class="itm">'+(it&&it.length?esc(it.join("・")):(HOME.ready?"—":"…"))+'</td><td>'+scoreCell(m.id)+'</td><td>'+dueBadge(m)+'</td></tr>';}).join("")+'</table></div>':'<p class="dempty">還沒有檢測紀錄。</p>')+'</section>';
+  /* 檢測項目使用概況 */
+  var um=Math.max(1,Math.max.apply(null,TEST_ITEMS.map(function(it){return HOME.use[it.k]||0;})));
+  h+='<section class="dcard c5"><div class="dhead"><h2>檢測項目使用概況</h2><span>近 30 天</span></div>'+(!HOME.ready?'<p class="dempty">計算中…</p>':HOME.n30?
+    '<div class="usage">'+TEST_ITEMS.map(function(it){var n=HOME.use[it.k]||0; return '<div class="urow"><span>'+it.n+'</span><span class="ut"><i style="width:'+Math.round(n/um*100)+'%"></i></span><b>'+n+'<small>次</small></b></div>';}).join("")+'</div><p class="dnote">近 30 天共 '+HOME.n30+' 次檢測；一次檢測可包含多個項目。</p>':
+    '<p class="dempty">近 30 天沒有檢測紀錄。</p>')+'</section></div>';
+  box.innerHTML=h;
 }
 function renderGroups(){
   var box=$("groupsBody"); if(!box) return;
@@ -2832,12 +3306,13 @@ var ownT=0, ownSig="", ownLast=null, OWN_SC={M:{},F:{}};
 function scheduleOwn(){clearTimeout(ownT); ownT=setTimeout(calcOwn,500);}
 function calcOwn(){
   if(!db) return Promise.resolve();
-  var B={gen:{},ath:{}}, used={gen:0,ath:0}, LAT=[];
+  var B={gen:{},ath:{}}, used={gen:0,ath:0}, LAT=[], HC={last:{},use:{},n30:0};
   ["gen","ath"].forEach(function(pp){ON_METRICS.forEach(function(m){B[pp][m.k]={M:{},F:{}};});});
   return members.reduce(function(pr,mb){return pr.then(function(){
     if(mb.sex!=="M"&&mb.sex!=="F") return;
     return db.doc("members/"+mb.id).collection("tests").get().then(function(snap){
       var ts=snap.docs.map(function(d){return d.data();}).filter(function(t){return t.date;}).sort(function(a,b){return a.date<b.date?-1:1;});
+      homeCollect(mb,ts,HC);
       if(!ts.length) return; var t=ts[ts.length-1];
       var age=t.age!=null&&t.age!==""?+t.age:memberAge(mb,t.date); if(age==null||isNaN(age)) return;
       var r=derive(t), bb=band(age), pp=mb.cat==="ath"?"ath":"gen", any=false;
@@ -2855,11 +3330,12 @@ function calcOwn(){
     /* 綜合分數的自家常模：每位會員最近一次檢測的綜合分數，依性別、年齡層分組 */
     var oldOWN=OWN, SC={M:{},F:{}}; OWN=N;
     LAT.forEach(function(L){try{
-      var bb=band(L.age), av=axisValues(L.t,L.sex,L.age), S=calcScore(av,{sex:L.sex,age:L.age},bb,null,L.t.balL!=null&&L.t.balL!==""?+L.t.balL:null,L.t.balR!=null&&L.t.balR!==""?+L.t.balR:null);
+      var bb=band(L.age), av=axisValues(L.t,L.sex,L.age), S=calcScore(av,{sex:L.sex,age:L.age},bb,{},L.t.balL!=null&&L.t.balL!==""?+L.t.balL:null,L.t.balR!=null&&L.t.balR!==""?+L.t.balR:null);
       if(S) (SC[L.sex][bb]=SC[L.sex][bb]||[]).push({v:Math.round(S.total),id:L.id});
     }catch(e){}});
     OWN=oldOWN; ownLast.sc=SC;
     var sig=JSON.stringify(N)+JSON.stringify(SC); if(sig!==ownSig){ownSig=sig; OWN=N; OWN_SC=SC; render();}
+    homeFinish(HC);
     if(page==="settings") renderOwn();
   }).catch(function(){});
 }
@@ -3052,7 +3528,6 @@ function prefillFromLast(){
   var last=tests[tests.length-1]; if(!last) return;
   if(last.height!=null&&!$("height").value) $("height").value=last.height;
   if(last.vtype) $("vtype").value=last.vtype;
-  if(last.hgsType) $("hgsType").value=last.hgsType;
   if(!selected.birth&&last.age!=null&&!$("age").value){
     var yrs=Math.floor(daysBetween(last.date,$("date").value||today())/365.25);
     $("age").value=last.age+Math.max(0,yrs);
@@ -3164,7 +3639,7 @@ function waitImgs(el){
     var ready=id?loadImg(id).then(function(u){if(u){img.src=u; img.removeAttribute("data-img");}}):Promise.resolve();
     return ready.then(function(){
       if(!img.getAttribute("src")) return;
-      if(img.complete&&img.naturalWidth) return img.decode?img.decode().catch(function(){}):null;
+      if(img.complete&&img.naturalWidth){img.classList.toggle("land",img.naturalWidth>img.naturalHeight*1.15); return img.decode?img.decode().catch(function(){}):null;}
       return new Promise(function(res){img.addEventListener("load",res,{once:true}); img.addEventListener("error",res,{once:true});});
     });
   });
@@ -3175,27 +3650,27 @@ function busy(btn,on,text){btn.disabled=on; if(on){btn.dataset.t=btn.textContent
 function bandImg(left,right,w,h,line){
   var sc=3,c=document.createElement("canvas"); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
   var x=c.getContext("2d"); x.scale(sc,sc); x.fillStyle="#ffffff"; x.fillRect(0,0,w,h);
-  x.font="500 8.5px 'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','PingFang TC',sans-serif"; x.fillStyle="#4F6670"; x.textBaseline="middle";
+  x.font="500 8.5px 'Noto Sans TC','Noto Sans CJK TC','Microsoft JhengHei','PingFang TC',sans-serif"; x.fillStyle="#5B6B72"; x.textBaseline="middle";
   x.textAlign="left"; x.fillText(left,0,h/2); x.textAlign="right"; x.fillText(right,w,h/2);
-  if(line){x.strokeStyle="#F5B33F"; x.lineWidth=0.8; x.beginPath(); var y=line==="bottom"?h-0.6:0.6; x.moveTo(0,y); x.lineTo(w,y); x.stroke();}
+  if(line){x.strokeStyle="#2D9B91"; x.lineWidth=0.8; x.beginPath(); var y=line==="bottom"?h-0.6:0.6; x.moveTo(0,y); x.lineTo(w,y); x.stroke();}
   return c.toDataURL("image/png");
 }
 function coverInner(){
   var pro=reportMode==="pro", name=v("name")||"受測者", date=v("date")||today(), age=v("age"), sx=v("sex")==="M"?"男性":v("sex")==="F"?"女性":"";
   var done=doneList().filter(function(x){return x.has;}).map(function(x){return x.name;});
-  function row(k,val){return '<div style="color:#4F6670">'+k+'</div><div style="font-weight:500">'+esc(val||"—")+'</div>';}
-    return '<div style="height:12px;background:#128C9E"></div><div style="height:3px;background:#F5B33F"></div>'+
+  function row(k,val){return '<div style="color:#5B6B72">'+k+'</div><div style="font-weight:500">'+esc(val||"—")+'</div>';}
+    return '<div style="height:12px;background:#075B62"></div><div style="height:3px;background:#2D9B91"></div>'+
     '<div style="padding:84px 84px 0">'+
-      '<div style="display:flex;align-items:center;gap:14px;color:#F5B33F">'+'<span style="font-size:26px;font-weight:700;color:#1D3540;letter-spacing:6px">曼齡診所</span></div>'+
-      '<div style="margin-top:170px;font-size:13px;letter-spacing:4px;color:#F5B33F">PERSONALIZED HEALTH &amp; FUNCTION ASSESSMENT</div>'+
+      '<div style="display:flex;align-items:center;gap:14px;color:#2D9B91">'+'<span style="font-size:26px;font-weight:700;color:#24343A;letter-spacing:6px">曼齡診所</span></div>'+
+      '<div style="margin-top:170px;font-size:13px;letter-spacing:4px;color:#2D9B91">PERSONALIZED HEALTH &amp; FUNCTION ASSESSMENT</div>'+
       '<div style="margin-top:16px;font-family:\'Noto Serif TC\',\'Noto Serif CJK TC\',\'Songti TC\',\'PMingLiU\',serif;font-size:44px;font-weight:600;line-height:1.3;letter-spacing:2px">個人化健康與<br>運動功能評估報告</div>'+
       
-      '<div style="margin-top:90px;border-top:1px solid #F5B33F;padding-top:28px;display:grid;grid-template-columns:130px 1fr;row-gap:16px;font-size:18px;line-height:1.5">'+
+      '<div style="margin-top:90px;border-top:1px solid #2D9B91;padding-top:28px;display:grid;grid-template-columns:130px 1fr;row-gap:16px;font-size:18px;line-height:1.5">'+
         row("姓名",name)+row("性別／年齡",(sx||"")+(age!=null?"　"+age+" 歲":""))+row("檢測日期",date)+(selected&&selected.group?row("群組",selected.group):"")+row("完成項目",done.join("、"))+
       '</div></div>'+
-    '<div style="position:absolute;left:84px;right:84px;bottom:64px;font-size:12px;color:#4F6670;line-height:1.8;border-top:1px solid #D7EAEE;padding-top:14px">本報告為運動功能篩檢與訓練規劃參考，不能取代醫療診斷。<br>報告產出日期 '+today()+'</div>';
+    '<div style="position:absolute;left:84px;right:84px;bottom:64px;font-size:12px;color:#5B6B72;line-height:1.8;border-top:1px solid #E5ECEC;padding-top:14px">本報告為運動功能篩檢與訓練規劃參考，不能取代醫療診斷。<br>報告產出日期 '+today()+'</div>';
 }
-function coverPage(){var p=document.createElement("div"); p.className="rpage cover"; p.style.position="relative"; p.style.color="#1D3540"; p.innerHTML=coverInner(); return p;}
+function coverPage(){var p=document.createElement("div"); p.className="rpage cover"; p.style.position="relative"; p.style.color="#24343A"; p.innerHTML=coverInner(); return p;}
 /* ---------- 翻頁報告：把報告切成 A4 頁面，每一頁都是完整區塊，不會切到字或卡片 ---------- */
 var BOOK_W=794, BOOK_H=1123;
 var bookView=(function(){try{return localStorage.getItem("ma-view")==="scroll"?"scroll":"book";}catch(e){return "book";}})();
@@ -3242,6 +3717,7 @@ function bkFitBig(c,body){
 function bkFixImgs(src){
   [].forEach.call(src.querySelectorAll("img"),function(im){
     if(im.naturalWidth&&!im.getAttribute("width")){im.setAttribute("width",im.naturalWidth); im.setAttribute("height",im.naturalHeight);}
+    if(im.naturalWidth) im.classList.toggle("land",im.naturalWidth>im.naturalHeight*1.15); /* 橫式截圖（例如 Moti 報告頁）佔滿一整排 */
   });
 }
 function paginate(src,host){
@@ -3288,6 +3764,15 @@ function paginate(src,host){
     }
     if(!wasBlank){
       /* 要換頁時，把剛放在頁尾的標題（和緊接的說明）一起帶到下一頁 */
+      var ci=chain.length-1, host2=par;
+      while(ci>=0&&chain[ci].dst===host2&&!host2.textContent.trim()&&!host2.querySelector("img,svg")){host2=host2.parentElement; ci--;}
+      if(host2!==par){
+        /* par 是空的容器：看它在上一層前面的兄弟元素 */
+        var shellTop=chain[ci+1].dst, carry2=[], lst=shellTop.previousElementSibling;
+        if(lst&&lst.tagName==="P"&&lst.previousElementSibling&&lst.previousElementSibling.matches(HEAD_SEL)){carry2.unshift(lst); lst=lst.previousElementSibling;}
+        if(lst&&lst.matches(HEAD_SEL)) carry2.unshift(lst); else carry2=[];
+        if(carry2.length){carry2.forEach(function(x){x.remove();}); newPage(); var nt=chain[ci+1].dst; carry2.forEach(function(x){nt.parentElement.insertBefore(x,nt);}); cur().appendChild(c); if(over()) bkFitBig(c,body); return;}
+      }
       var carry=[], last=par.lastElementChild;
       if(last&&last.tagName==="P"&&last.previousElementSibling&&last.previousElementSibling.matches(HEAD_SEL)){carry.unshift(last); last=last.previousElementSibling;}
       if(last&&last.matches(HEAD_SEL)) carry.unshift(last); else carry=[];
@@ -3403,8 +3888,17 @@ function goPage(i){
   var a=top.animate(kf,{duration:650,easing:"cubic-bezier(.35,.05,.25,1)"}); bookAnim=a;
   a.onfinish=a.oncancel=function(){from.classList.remove("on"); top.classList.remove("turning"); top.style.zIndex=""; other.style.zIndex=""; if(bookAnim===a) bookAnim=null;};
 }
+var barT=0;
+function bookBar(show,ms){var bk=$("book"); clearTimeout(barT); if(show){bk.classList.add("bar-on"); if(ms) barT=setTimeout(function(){if(!bk.querySelector(".fb-bar:hover")) bk.classList.remove("bar-on");},ms);} else bk.classList.remove("bar-on");}
 function bookMax(on){
   var bk=$("book"); bk.classList.toggle("max",on); document.body.classList.toggle("fb-lock",on); bookZoom=1;
+  if(!bk.querySelector(".fb-hot")){var hot=document.createElement("div"); hot.className="fb-hot"; hot.setAttribute("aria-hidden","true"); bk.appendChild(hot);
+    /* 滑鼠移到畫面底部 → 顯示工具列；離開底部與工具列 → 收起 */
+    bk.addEventListener("mousemove",function(e){if(!bk.classList.contains("max")) return; var near=e.clientY>window.innerHeight-110||!!e.target.closest(".fb-bar"); if(near) bookBar(true); else if(bk.classList.contains("bar-on")){clearTimeout(barT); barT=setTimeout(function(){bookBar(false);},350);}});
+    bk.addEventListener("mouseleave",function(){if(bk.classList.contains("max")) bookBar(false);});
+    bk.addEventListener("focusin",function(e){if(bk.classList.contains("max")&&e.target.closest(".fb-bar")) bookBar(true);});
+  }
+  if(on) bookBar(true,1800); else bookBar(false);
   bk.querySelector(".fb-max").textContent=on?"關閉全螢幕":"全螢幕翻閱";
   fitBook(); if(on) bk.focus&&bk.setAttribute("tabindex","-1");
 }
@@ -3478,6 +3972,49 @@ function bookMax(on){
     applyView(); if(bookView==="book") refreshBook();
   });
 })();
+
+/* ---------- 選單滑塊跟隨：滑鼠移到哪一項，膠囊滑塊就滑過去；離開選單回到目前所在項目 ---------- */
+function slideNav(box){
+  if(!box||box.__sl) return; box.__sl=true;
+  var pill=document.createElement("span"); pill.className="sl-pill"; pill.setAttribute("aria-hidden","true");
+  box.insertBefore(pill,box.firstChild); box.classList.add("slnav","sl-init");
+  var hot=null;
+  function items(){return [].filter.call(box.children,function(el){return el.tagName==="BUTTON"&&el.offsetParent!==null;});}
+  function active(){return items().filter(function(b){return b.classList.contains("on");})[0]||null;}
+  function moveTo(b){
+    items().forEach(function(x){x.classList.toggle("sl-at",x===b);});
+    if(!b||!b.offsetWidth){if(box.classList.contains("sl-ready")) box.classList.remove("sl-ready"); return;}
+    pill.style.width=b.offsetWidth+"px"; pill.style.height=b.offsetHeight+"px";
+    pill.style.transform="translate("+b.offsetLeft+"px,"+b.offsetTop+"px)";
+    if(!box.classList.contains("sl-ready")) box.classList.add("sl-ready");
+  }
+  function settle(){moveTo(hot||active());}
+  box.addEventListener("pointerover",function(e){var b=e.target.closest("button"); if(b&&b.parentElement===box&&b!==hot){hot=b; moveTo(b);}});
+  box.addEventListener("pointerleave",function(){hot=null; moveTo(active());});
+  box.addEventListener("focusin",function(e){var b=e.target.closest("button"); if(b&&b.parentElement===box){hot=b; moveTo(b);}});
+  box.addEventListener("focusout",function(){if(!box.contains(document.activeElement)){hot=null; moveTo(active());}});
+  /* 目前項目改變、版面改變（切頁、收起側欄、視窗大小）時重新定位，不播動畫 */
+  function snap(){box.classList.add("sl-init"); settle(); void pill.offsetWidth; requestAnimationFrame(function(){box.classList.remove("sl-init");});}
+  new MutationObserver(function(recs){if(hot) return; if(recs.some(function(r){return r.target!==box&&r.target!==pill&&r.oldValue!==r.target.className&&/\bon\b/.test((r.oldValue||"")+" "+r.target.className);})) settle();}).observe(box,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true});
+  if(window.ResizeObserver) new ResizeObserver(snap).observe(box);
+  window.addEventListener("resize",snap);
+  snap();
+}
+/* ---------- 檢測與報告：寬螢幕三欄（左：檢測項目／中：輸入／右：報告），窄螢幕維持原本的分頁列 ---------- */
+(function(){
+  var app=$("subReport"), tabs=$("testTabs"); if(!app||!tabs) return;
+  var home=document.createElement("span"); home.id="ttabsHome"; home.hidden=true; tabs.parentNode.insertBefore(home,tabs);
+  var nav=document.createElement("aside"); nav.className="tnav noexport"; nav.setAttribute("aria-label","檢測項目"); nav.innerHTML='<h2>檢測項目</h2>';
+  app.insertBefore(nav,app.firstChild); app.classList.add("three");
+  var mq=window.matchMedia?window.matchMedia("(min-width:1280px)"):null;
+  function place(){
+    if(mq&&mq.matches){if(tabs.parentNode!==nav) nav.appendChild(tabs);}
+    else if(home.nextSibling!==tabs) home.parentNode.insertBefore(tabs,home.nextSibling);
+  }
+  if(mq){if(mq.addEventListener) mq.addEventListener("change",place); else if(mq.addListener) mq.addListener(place);}
+  place();
+})();
+[".side .navlist","#pTabs","#gTabs","#testTabs",".rtools .seg","#viewSeg"].forEach(function(q){[].forEach.call(document.querySelectorAll(q),slideNav);});
 var _renderReport=render;
 render=function(){var r=_renderReport.apply(this,arguments); scheduleBook(); try{updateCollSums();applyPanel();skipNote();}catch(e){} return r;};
 function skipNote(){
@@ -3672,7 +4209,7 @@ $("btnCsvAll").addEventListener("click",exportAll);
 },function(){});
 
 /* ---------- 事件 ---------- */
-var DEMO={date:"",height:156,weight:58,fat:34.2,visceral:11,vtype:"level",smi:5.55,asm:"",legR:5.62,legL:5.08,hgs:"",hgsType:"sum",gripR:19.6,gripL:17.1,pf:990,pfLp:43.4,f100:690,f200:800,cmjH:12.6,cmjPow:1380,cmjRsi:0.21,cmjLp:46.5,sjH:12.1,balL:640,balR:450,balEC:880};
+var DEMO={date:"",height:156,weight:58,fat:34.2,visceral:11,vtype:"level",smi:5.55,asm:"",legR:5.62,legL:5.08,hgs:"",hgsType:"max",gripR:19.6,gripL:17.1,pf:990,pfLp:43.4,f100:690,f200:800,cmjH:12.6,cmjPow:1380,cmjRsi:0.21,cmjLp:46.5,sjH:12.1,balL:640,balR:450,balEC:880};
 $("demo").addEventListener("click",function(){
   Object.keys(DEMO).forEach(function(id){if(id!=="date")$(id).value=DEMO[id];});
   if(!selected){$("name").value="王小姐";$("sex").value="F";$("age").value=66;}
